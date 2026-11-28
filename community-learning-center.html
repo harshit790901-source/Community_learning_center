@@ -1,0 +1,4488 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oakwood Community Learning Center â€” Staff Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+/* ==========================================================================
+   Oakwood Community Learning Center â€” Warm, Accessible Stylesheet
+   ========================================================================== */
+
+:root {
+  /* Warm community palette (WCAG AA+ contrast tested) */
+  --bg-page: #faf7f2;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f3ede3;
+  --bg-hover: #efe7da;
+
+  --border-color: #e4dbce;
+  --border-strong: #cfc2b0;
+
+  --text-primary: #24201c;
+  --text-secondary: #5a534c;
+  --text-muted: #70675e;
+
+  /* Primary: Warm Terracotta */
+  --primary: #b84a27;
+  --primary-hover: #983b1d;
+  --primary-soft: #fbece6;
+  --primary-border: #f2c4b3;
+
+  /* Secondary: Community Sage / Deep Teal */
+  --teal: #1f5e5b;
+  --teal-hover: #174947;
+  --teal-soft: #e5f2f0;
+  --teal-border: #b6d9d4;
+
+  /* Semantic Status Colors */
+  --success: #1d6b42;
+  --success-bg: #e6f5ec;
+  --success-border: #b4dfc6;
+
+  --warning: #8f5700;
+  --warning-bg: #fef3dc;
+  --warning-border: #f3d28e;
+
+  --danger: #a82828;
+  --danger-hover: #881f1f;
+  --danger-bg: #fdeaea;
+  --danger-border: #f5bcbc;
+
+  /* Typography & Radii */
+  --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-display: 'Fraunces', Georgia, serif;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 3px rgba(36, 32, 28, 0.06);
+  --shadow-md: 0 6px 20px rgba(36, 32, 28, 0.08);
+  --shadow-lg: 0 16px 40px rgba(36, 32, 28, 0.16);
+
+  --focus-ring: 0 0 0 3px rgba(184, 74, 39, 0.35);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  line-height: 1.55;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+p {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: var(--primary);
+}
+
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--primary);
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  z-index: 2000;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   App Layout Shell
+   ========================================================================== */
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 264px;
+  flex-shrink: 0;
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.25rem 0.5rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 1.25rem;
+}
+
+.brand-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: var(--primary-soft);
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 1px solid var(--primary-border);
+}
+
+.brand-logo.small {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+}
+
+.brand-sub {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  padding: 0.78rem 0.95rem;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.96rem;
+  color: var(--text-secondary);
+  text-align: left;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.nav-item:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.nav-item.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: var(--primary-border);
+}
+
+.nav-icon {
+  display: grid;
+  place-items: center;
+}
+
+.sidebar-footer {
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.storage-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--teal);
+  background: var(--teal-soft);
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  width: fit-content;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--success);
+}
+
+.sidebar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-left: 0.25rem;
+}
+
+.btn-link-subtle {
+  background: none;
+  border: none;
+  padding: 0.2rem 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.btn-link-subtle:hover {
+  color: var(--primary);
+}
+
+/* Mobile Header & Bottom Nav */
+.mobile-header {
+  display: none;
+}
+
+.mobile-bottom-nav {
+  display: none;
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 2rem 2.25rem 3rem;
+}
+
+.view-container {
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   Page Headers & Toolbars
+   ========================================================================== */
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.page-title {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.page-subtitle {
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  background: var(--bg-surface);
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+
+.search-box {
+  position: relative;
+  flex: 1 1 240px;
+}
+
+.search-box svg {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.62rem 0.9rem 0.62rem 2.45rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-page);
+  font-size: 0.95rem;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: var(--focus-ring);
+  background: var(--bg-surface);
+}
+
+.filter-select {
+  padding: 0.62rem 0.85rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-page);
+  font-size: 0.94rem;
+  min-width: 170px;
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: var(--focus-ring);
+  background: var(--bg-surface);
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1.15rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.94rem;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-secondary {
+  background: var(--teal);
+  color: #ffffff;
+}
+
+.btn-secondary:hover {
+  background: var(--teal-hover);
+}
+
+.btn-outline {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.btn-outline:hover {
+  background: var(--bg-subtle);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.btn-ghost:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: #ffffff;
+}
+
+.btn-danger:hover {
+  background: var(--danger-hover);
+}
+
+.btn-danger-soft {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border-color: var(--danger-border);
+}
+
+.btn-danger-soft:hover {
+  background: #fbd8d8;
+}
+
+.btn-sm {
+  padding: 0.42rem 0.78rem;
+  font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   Cards, Grids & Stat Tiles
+   ========================================================================== */
+
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.stat-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.2rem 1.25rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.stat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.stat-label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.stat-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  display: grid;
+  place-items: center;
+}
+
+.stat-icon.warm { background: var(--primary-soft); color: var(--primary); }
+.stat-icon.teal { background: var(--teal-soft); color: var(--teal); }
+.stat-icon.green { background: var(--success-bg); color: var(--success); }
+.stat-icon.amber { background: var(--warning-bg); color: var(--warning); }
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.stat-meta {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.welcome-banner {
+  background: linear-gradient(135deg, #fff8f2 0%, #f4ede2 100%);
+  border: 1px solid var(--primary-border);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem 1.5rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.welcome-banner h2 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  margin-bottom: 0.25rem;
+}
+
+.welcome-banner p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 1rem;
+}
+
+/* ==========================================================================
+   Badges, Avatars & Pills
+   ========================================================================== */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.24rem 0.62rem;
+  border-radius: var(--radius-full);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.badge-warm { background: var(--primary-soft); color: var(--primary); }
+.badge-teal { background: var(--teal-soft); color: var(--teal); }
+.badge-success { background: var(--success-bg); color: var(--success); }
+.badge-warning { background: var(--warning-bg); color: var(--warning); }
+.badge-danger { background: var(--danger-bg); color: var(--danger); }
+.badge-neutral { background: var(--bg-subtle); color: var(--text-secondary); }
+
+.badge-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+.avatar-warm { background: var(--primary-soft); color: var(--primary); }
+.avatar-teal { background: var(--teal-soft); color: var(--teal); }
+.avatar-amber { background: var(--warning-bg); color: var(--warning); }
+.avatar-green { background: var(--success-bg); color: var(--success); }
+
+/* ==========================================================================
+   Tables & Lists
+   ========================================================================== */
+
+.table-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.data-table th {
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.data-table td {
+  padding: 0.95rem 1rem;
+  border-bottom: 1px solid var(--border-color);
+  vertical-align: middle;
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table tbody tr:hover {
+  background: #fdfbf8;
+}
+
+.person-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.person-name {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.person-meta {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: flex-end;
+}
+
+/* Reminders & Updates Lists */
+.reminder-add-form {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+
+.reminder-list,
+.updates-list,
+.schedule-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.reminder-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0.85rem;
+  background: var(--bg-page);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+.reminder-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  cursor: pointer;
+  flex: 1;
+}
+
+.reminder-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 0.15rem;
+  accent-color: var(--primary);
+  flex-shrink: 0;
+}
+
+.reminder-text {
+  font-size: 0.94rem;
+}
+
+.reminder-item.completed .reminder-text {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.reminder-due {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+.update-item {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.update-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.update-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--primary);
+  margin-top: 0.42rem;
+  flex-shrink: 0;
+}
+
+.update-dot.teal { background: var(--teal); }
+.update-dot.green { background: var(--success); }
+
+.update-title {
+  font-size: 0.93rem;
+  font-weight: 600;
+}
+
+.update-time {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.schedule-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  background: var(--bg-page);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+/* ==========================================================================
+   Attendance Marking Controls
+   ========================================================================== */
+
+.attendance-controls {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr auto;
+  gap: 1rem;
+  align-items: end;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.attendance-summary-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.summary-chip {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.summary-chip-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.summary-chip-val {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.status-pill-group {
+  display: inline-flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.status-btn {
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.86rem;
+  transition: all 0.15s ease;
+}
+
+.status-btn:hover {
+  background: var(--bg-subtle);
+}
+
+.status-btn.selected-present {
+  background: var(--success-bg);
+  color: var(--success);
+  border-color: var(--success);
+}
+
+.status-btn.selected-late {
+  background: var(--warning-bg);
+  color: var(--warning);
+  border-color: var(--warning);
+}
+
+.status-btn.selected-absent {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.attendance-footer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg-subtle);
+  border-top: 1px solid var(--border-color);
+}
+
+/* ==========================================================================
+   Forms & Modals
+   ========================================================================== */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.form-group.full {
+  grid-column: 1 / -1;
+}
+
+.form-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.form-label .required {
+  color: var(--danger);
+}
+
+.form-help {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.form-control {
+  width: 100%;
+  padding: 0.62rem 0.8rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  font-size: 0.95rem;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: var(--focus-ring);
+}
+
+.form-control.is-invalid {
+  border-color: var(--danger);
+}
+
+.form-error {
+  font-size: 0.82rem;
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 0.5rem;
+  max-height: 200px;
+  overflow-y: auto;
+  padding: 0.65rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-page);
+}
+
+.checkbox-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.45rem 0.55rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  font-size: 0.88rem;
+}
+
+.checkbox-card input {
+  margin-top: 0.2rem;
+  accent-color: var(--primary);
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(36, 32, 28, 0.52);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 1000;
+}
+
+.modal-dialog {
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 640px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-color);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.15rem 1.4rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+}
+
+.modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  display: grid;
+  place-items: center;
+}
+
+.modal-close:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.modal-body {
+  padding: 1.35rem 1.4rem;
+  overflow-y: auto;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  margin-top: 1.35rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.detail-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 1.1rem;
+}
+
+.detail-item-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+  margin-bottom: 0.15rem;
+}
+
+.detail-item-value {
+  font-size: 0.96rem;
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Empty States & Toasts
+   ========================================================================== */
+
+.empty-state {
+  text-align: center;
+  padding: 2.75rem 1.5rem;
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+}
+
+.empty-icon {
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 0.9rem;
+  border-radius: 50%;
+  background: var(--bg-subtle);
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+}
+
+.empty-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.empty-desc {
+  color: var(--text-secondary);
+  max-width: 420px;
+  margin: 0 auto 1.15rem;
+  font-size: 0.94rem;
+}
+
+.toast-region {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 1500;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  max-width: 360px;
+}
+
+.toast {
+  background: var(--text-primary);
+  color: #ffffff;
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+  animation: toastIn 0.2s ease-out;
+}
+
+.toast.toast-success {
+  background: var(--teal);
+}
+
+.toast.toast-warning {
+  background: var(--warning);
+}
+
+.toast.toast-danger {
+  background: var(--danger);
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Tablets & Phones)
+   ========================================================================== */
+
+@media (max-width: 1080px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .app-shell {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .mobile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 500;
+  }
+
+  .brand-compact {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .main-content {
+    padding: 1.25rem 1rem 5.5rem;
+  }
+
+  .mobile-bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--bg-surface);
+    border-top: 1px solid var(--border-color);
+    z-index: 500;
+    padding: 0.25rem 0.2rem calc(0.25rem + env(safe-area-inset-bottom));
+  }
+
+  .mobile-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    padding: 0.45rem 0.2rem;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 0.72rem;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+  }
+
+  .mobile-nav-item.active {
+    color: var(--primary);
+    background: var(--primary-soft);
+  }
+
+  .attendance-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .attendance-summary-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .toast-region {
+    bottom: 4.75rem;
+    left: 1rem;
+    right: 1rem;
+    max-width: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .form-grid,
+  .detail-list {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .page-title {
+    font-size: 1.5rem;
+  }
+
+  .data-table thead {
+    display: none;
+  }
+
+  .data-table,
+  .data-table tbody,
+  .data-table tr,
+  .data-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .data-table tr {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .data-table td {
+    border-bottom: none;
+    padding: 0.3rem 0;
+  }
+
+  .data-table td[data-label]::before {
+    content: attr(data-label) ": ";
+    font-weight: 700;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .row-actions {
+    justify-content: flex-start;
+    margin-top: 0.45rem;
+  }
+}
+
+</style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="app-shell">
+    <!-- Sidebar / Desktop Navigation -->
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12.5 16 5l12 7.5-12 7.5-12-7.5Z" />
+            <path d="M8 15.5v7.5c0 2 3.6 4 8 4s8-2 8-4v-7.5" />
+            <path d="M28 13v8" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Oakwood Center</span>
+          <span class="brand-sub">Community Learning</span>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Primary sections">
+        <button type="button" class="nav-item active" data-route="dashboard" aria-current="page">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="9" rx="1.5" />
+              <rect x="14" y="3" width="7" height="5" rx="1.5" />
+              <rect x="14" y="12" width="7" height="9" rx="1.5" />
+              <rect x="3" y="16" width="7" height="5" rx="1.5" />
+            </svg>
+          </span>
+          <span class="nav-label">Dashboard</span>
+        </button>
+
+        <button type="button" class="nav-item" data-route="learners">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </span>
+          <span class="nav-label">Learners</span>
+        </button>
+
+        <button type="button" class="nav-item" data-route="classes">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+            </svg>
+          </span>
+          <span class="nav-label">Classes</span>
+        </button>
+
+        <button type="button" class="nav-item" data-route="attendance">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 11l3 3L22 4" />
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+            </svg>
+          </span>
+          <span class="nav-label">Attendance</span>
+        </button>
+
+        <button type="button" class="nav-item" data-route="volunteers">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+            </svg>
+          </span>
+          <span class="nav-label">Volunteers</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="storage-pill" title="All edits are saved automatically in this browser">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Saved in browser</span>
+        </div>
+        <div class="sidebar-actions">
+          <button type="button" id="btn-export-data" class="btn-link-subtle">Export backup</button>
+          <button type="button" id="btn-reset-data" class="btn-link-subtle">Reset sample data</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Top Header -->
+    <header class="mobile-header">
+      <div class="brand-compact">
+        <div class="brand-logo small" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12.5 16 5l12 7.5-12 7.5-12-7.5Z" />
+            <path d="M8 15.5v7.5c0 2 3.6 4 8 4s8-2 8-4v-7.5" />
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name">Oakwood Center</span>
+        </div>
+      </div>
+      <div class="mobile-header-actions">
+        <button type="button" id="btn-mobile-reset" class="btn btn-ghost btn-sm">Reset demo</button>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="main-content" class="main-content" tabindex="-1">
+      <div id="view-container" class="view-container">
+        <!-- Views rendered dynamically here -->
+      </div>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+      <button type="button" class="mobile-nav-item active" data-route="dashboard" aria-current="page">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="9" rx="1.5" />
+          <rect x="14" y="3" width="7" height="5" rx="1.5" />
+          <rect x="14" y="12" width="7" height="9" rx="1.5" />
+          <rect x="3" y="16" width="7" height="5" rx="1.5" />
+        </svg>
+        <span>Home</span>
+      </button>
+      <button type="button" class="mobile-nav-item" data-route="learners">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+        <span>Learners</span>
+      </button>
+      <button type="button" class="mobile-nav-item" data-route="classes">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+        </svg>
+        <span>Classes</span>
+      </button>
+      <button type="button" class="mobile-nav-item" data-route="attendance">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 11l3 3L22 4" />
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+        </svg>
+        <span>Attendance</span>
+      </button>
+      <button type="button" class="mobile-nav-item" data-route="volunteers">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+        </svg>
+        <span>Volunteers</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Accessible Modal Dialog -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog" id="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title">Dialog</h2>
+        <button type="button" id="modal-close-btn" class="modal-close" aria-label="Close dialog">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Live Toast Notification Region -->
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+// === js\data\sampleData.js ===
+/**
+ * Realistic sample data for Oakwood Community Learning Center.
+ * Uses dates relative to the user's current local date so "Today's Attendance"
+ * and recent activity always feel fresh on first launch.
+ */
+(function (global) {
+  const CLC = (global.CLC = global.CLC || {});
+
+  function formatLocalISO(date) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }
+
+  function getOffsetDateISO(offsetDays) {
+    const d = new Date();
+    d.setDate(d.getDate() + offsetDays);
+    return formatLocalISO(d);
+  }
+
+  CLC.getSampleData = function getSampleData() {
+    const today = getOffsetDateISO(0);
+    const twoDaysAgo = getOffsetDateISO(-2);
+    const fiveDaysAgo = getOffsetDateISO(-5);
+
+    const volunteers = [
+      {
+        id: 'vol-1',
+        name: 'Elena Morales',
+        email: 'elena.morales@example.org',
+        phone: '(555) 214-8891',
+        subjects: ['English & ESL', 'Reading & Literacy'],
+        availability: 'Tue & Thu mornings (9:00 AM - 12:00 PM)',
+        status: 'Active',
+        notes: 'Bilingual in Spanish and English; prefers small conversation groups.'
+      },
+      {
+        id: 'vol-2',
+        name: 'Marcus Vance',
+        email: 'mvance@example.org',
+        phone: '(555) 392-4410',
+        subjects: ['Digital Skills', 'Career Readiness'],
+        availability: 'Mon & Wed afternoons (2:00 PM - 5:00 PM)',
+        status: 'Active',
+        notes: 'Retired IT trainer; great with first-time computer learners.'
+      },
+      {
+        id: 'vol-3',
+        name: 'Priya Nair',
+        email: 'priya.nair@example.org',
+        phone: '(555) 748-1029',
+        subjects: ['Math Tutoring', 'Homework Help'],
+        availability: 'Tue & Thu afternoons (3:30 PM - 6:00 PM)',
+        status: 'Active',
+        notes: 'Focuses on middle school algebra and fractions.'
+      },
+      {
+        id: 'vol-4',
+        name: 'David Okafor',
+        email: 'd.okafor@example.org',
+        phone: '(555) 605-3318',
+        subjects: ['Creative Coding', 'Youth STEM'],
+        availability: 'Saturdays (10:00 AM - 1:00 PM)',
+        status: 'Active',
+        notes: 'Leads weekend hands-on coding club for teens.'
+      },
+      {
+        id: 'vol-5',
+        name: 'Hannah Lindqvist',
+        email: 'hannah.l@example.org',
+        phone: '(555) 831-7724',
+        subjects: ['Citizenship Prep', 'Reading & Literacy'],
+        availability: 'Friday mornings (10:00 AM - 12:30 PM)',
+        status: 'On Break',
+        notes: 'Returning next month after family travel.'
+      }
+    ];
+
+    const classes = [
+      {
+        id: 'cls-1',
+        name: 'Everyday English Conversation',
+        subject: 'English & ESL',
+        schedule: 'Tue & Thu, 10:00 AM - 11:30 AM',
+        room: 'Room 102 (Maple)',
+        instructorId: 'vol-1',
+        learnerIds: ['lrn-1', 'lrn-4', 'lrn-7'],
+        description: 'Friendly speaking and listening practice for daily errands, work, and community life.'
+      },
+      {
+        id: 'cls-2',
+        name: 'Computer Basics & Email',
+        subject: 'Digital Skills',
+        schedule: 'Mon & Wed, 2:30 PM - 4:00 PM',
+        room: 'Tech Lab B',
+        instructorId: 'vol-2',
+        learnerIds: ['lrn-1', 'lrn-3', 'lrn-6', 'lrn-8'],
+        description: 'Step-by-step introduction to laptops, safe web browsing, email, and online forms.'
+      },
+      {
+        id: 'cls-3',
+        name: 'After-School Math Boost',
+        subject: 'Math Tutoring',
+        schedule: 'Tue & Thu, 4:00 PM - 5:30 PM',
+        room: 'Room 104 (Cedar)',
+        instructorId: 'vol-3',
+        learnerIds: ['lrn-2', 'lrn-5', 'lrn-9'],
+        description: 'Supportive homework help and foundational math confidence for grades 6-8.'
+      },
+      {
+        id: 'cls-4',
+        name: 'Saturday Youth Coding Club',
+        subject: 'Creative Coding',
+        schedule: 'Saturdays, 10:30 AM - 12:00 PM',
+        room: 'Tech Lab A',
+        instructorId: 'vol-4',
+        learnerIds: ['lrn-2', 'lrn-5', 'lrn-10'],
+        description: 'Build beginner games and interactive stories using visual programming and web basics.'
+      }
+    ];
+
+    const learners = [
+      {
+        id: 'lrn-1',
+        name: 'Rosa Alvarez',
+        ageOrGrade: 'Age 42',
+        phone: '(555) 312-9041',
+        email: 'rosa.alvarez@example.com',
+        guardianContact: '',
+        enrollmentDate: getOffsetDateISO(-45),
+        classIds: ['cls-1', 'cls-2'],
+        notes: 'Working toward customer service role; prefers printed handouts.'
+      },
+      {
+        id: 'lrn-2',
+        name: 'Jordan Brooks',
+        ageOrGrade: 'Grade 7',
+        phone: '(555) 489-1120',
+        email: '',
+        guardianContact: 'Parent: Tanya Brooks (555) 489-1120',
+        enrollmentDate: getOffsetDateISO(-38),
+        classIds: ['cls-3', 'cls-4'],
+        notes: 'Enjoys group puzzles and visual math models.'
+      },
+      {
+        id: 'lrn-3',
+        name: 'Arthur Chen',
+        ageOrGrade: 'Age 67',
+        phone: '(555) 209-6673',
+        email: 'arthur.chen@example.com',
+        guardianContact: '',
+        enrollmentDate: getOffsetDateISO(-30),
+        classIds: ['cls-2'],
+        notes: 'Learning to video chat with grandchildren and manage telehealth portal.'
+      },
+      {
+        id: 'lrn-4',
+        name: 'Amina Hassan',
+        ageOrGrade: 'Age 29',
+        phone: '(555) 614-7730',
+        email: 'amina.h@example.com',
+        guardianContact: '',
+        enrollmentDate: getOffsetDateISO(-24),
+        classIds: ['cls-1'],
+        notes: 'Interested in early childhood education certificate next term.'
+      },
+      {
+        id: 'lrn-5',
+        name: 'Mateo Rivera',
+        ageOrGrade: 'Grade 8',
+        phone: '(555) 721-3349',
+        email: '',
+        guardianContact: 'Parent: Carlos Rivera (555) 721-3349',
+        enrollmentDate: getOffsetDateISO(-21),
+        classIds: ['cls-3', 'cls-4'],
+        notes: 'Needs extra practice with linear equations.'
+      },
+      {
+        id: 'lrn-6',
+        name: 'Diane Kowalski',
+        ageOrGrade: 'Age 54',
+        phone: '(555) 890-2215',
+        email: 'diane.k@example.com',
+        guardianContact: '',
+        enrollmentDate: getOffsetDateISO(-18),
+        classIds: ['cls-2'],
+        notes: 'Updating resume and learning spreadsheet basics.'
+      },
+      {
+        id: 'lrn-7',
+        name: 'Kenji Takahashi',
+        ageOrGrade: 'Age 34',
+        phone: '(555) 533-8190',
+        email: 'kenji.t@example.com',
+        guardianContact: '',
+        enrollmentDate: getOffsetDateISO(-12),
+        classIds: ['cls-1'],
+        notes: 'Focusing on workplace vocabulary and pronunciation.'
+      },
+      {
+        id: 'lrn-8',
+        name: 'Evelyn Carter',
+        ageOrGrade: 'Age 61',
+        phone: '(555) 944-0182',
+        email: 'evelyn.carter@example.com',
+        guardianContact: '',
+        enrollmentDate: getOffsetDateISO(-10),
+        classIds: ['cls-2'],
+        notes: 'Using center loaner Chromebook during lab sessions.'
+      },
+      {
+        id: 'lrn-9',
+        name: 'Zoe Patel',
+        ageOrGrade: 'Grade 6',
+        phone: '(555) 377-4521',
+        email: '',
+        guardianContact: 'Parent: Meera Patel (555) 377-4521',
+        enrollmentDate: getOffsetDateISO(-7),
+        classIds: ['cls-3'],
+        notes: 'Recently joined After-School Math Boost.'
+      },
+      {
+        id: 'lrn-10',
+        name: 'Liam Oâ€™Connor',
+        ageOrGrade: 'Grade 9',
+        phone: '(555) 662-5804',
+        email: 'liam.oc@example.com',
+        guardianContact: 'Parent: Sarah Oâ€™Connor (555) 662-5800',
+        enrollmentDate: getOffsetDateISO(-4),
+        classIds: ['cls-4'],
+        notes: 'Interested in building a neighborhood weather webpage.'
+      }
+    ];
+
+    const attendance = [
+      {
+        id: `cls-1__${today}`,
+        classId: 'cls-1',
+        date: today,
+        records: {
+          'lrn-1': 'present',
+          'lrn-4': 'present',
+          'lrn-7': 'late'
+        },
+        updatedAt: new Date().toISOString()
+      },
+      {
+        id: `cls-2__${today}`,
+        classId: 'cls-2',
+        date: today,
+        records: {
+          'lrn-1': 'present',
+          'lrn-3': 'present',
+          'lrn-6': 'absent',
+          'lrn-8': 'present'
+        },
+        updatedAt: new Date().toISOString()
+      },
+      {
+        id: `cls-3__${twoDaysAgo}`,
+        classId: 'cls-3',
+        date: twoDaysAgo,
+        records: {
+          'lrn-2': 'present',
+          'lrn-5': 'present',
+          'lrn-9': 'present'
+        },
+        updatedAt: new Date(Date.now() - 2 * 86400000).toISOString()
+      },
+      {
+        id: `cls-1__${fiveDaysAgo}`,
+        classId: 'cls-1',
+        date: fiveDaysAgo,
+        records: {
+          'lrn-1': 'present',
+          'lrn-4': 'absent',
+          'lrn-7': 'present'
+        },
+        updatedAt: new Date(Date.now() - 5 * 86400000).toISOString()
+      }
+    ];
+
+    const reminders = [
+      {
+        id: 'rem-1',
+        text: 'Confirm loaner laptops are charged before Computer Basics at 2:30 PM',
+        dueLabel: 'Today',
+        completed: false
+      },
+      {
+        id: 'rem-2',
+        text: 'Call Zoe Patelâ€™s parent to share math workbook pickup details',
+        dueLabel: 'This week',
+        completed: false
+      },
+      {
+        id: 'rem-3',
+        text: 'Welcome orientation packet printed for new volunteer David Okafor',
+        dueLabel: 'Completed',
+        completed: true
+      }
+    ];
+
+    const updates = [
+      {
+        id: 'upd-1',
+        text: 'Attendance saved for Computer Basics & Email (3 present, 1 absent)',
+        category: 'attendance',
+        timeLabel: 'Today'
+      },
+      {
+        id: 'upd-2',
+        text: 'Liam Oâ€™Connor enrolled in Saturday Youth Coding Club',
+        category: 'learner',
+        timeLabel: '4 days ago'
+      },
+      {
+        id: 'upd-3',
+        text: 'Zoe Patel joined After-School Math Boost with Priya Nair',
+        category: 'class',
+        timeLabel: '1 week ago'
+      }
+    ];
+
+    return {
+      version: 1,
+      learners,
+      classes,
+      volunteers,
+      attendance,
+      reminders,
+      updates
+    };
+  };
+})(window);
+
+
+// === js\services\dataService.js ===
+/**
+ * Data Service Layer (localStorage-backed).
+ *
+ * All reads and writes go through this single module so that replacing browser
+ * storage with backend REST API calls (e.g., fetch('/api/learners')) later
+ * requires editing only this file.
+ */
+(function (global) {
+  const CLC = (global.CLC = global.CLC || {});
+  const STORAGE_KEY = 'oakwood_clc_portal_v1';
+
+  function clone(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  function generateId(prefix) {
+    return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+  }
+
+  function getTodayISO() {
+    const d = new Date();
+    const year = d.getFullYear();
+    const month = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }
+
+  function loadState() {
+    try {
+      const raw = global.localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.learners) && Array.isArray(parsed.classes)) {
+          return parsed;
+        }
+      }
+    } catch (err) {
+      console.warn('Could not read saved data from localStorage; using sample data.', err);
+    }
+
+    const seeded = CLC.getSampleData();
+    saveState(seeded);
+    return seeded;
+  }
+
+  function saveState(state) {
+    try {
+      global.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (err) {
+      console.warn('Could not persist data to localStorage.', err);
+    }
+  }
+
+  function pushUpdate(state, text, category) {
+    const entry = {
+      id: generateId('upd'),
+      text,
+      category: category || 'general',
+      timeLabel: 'Just now'
+    };
+    state.updates = [entry, ...(state.updates || [])].slice(0, 12);
+  }
+
+  /**
+   * Ensures bidirectional consistency between learner.classIds and cls.learnerIds.
+   */
+  function syncLearnerEnrollments(state, learnerId, newClassIds) {
+    const uniqueClassIds = Array.from(new Set(newClassIds || []));
+    state.classes.forEach((cls) => {
+      const hasLearner = cls.learnerIds.includes(learnerId);
+      const shouldHave = uniqueClassIds.includes(cls.id);
+      if (shouldHave && !hasLearner) {
+        cls.learnerIds.push(learnerId);
+      } else if (!shouldHave && hasLearner) {
+        cls.learnerIds = cls.learnerIds.filter((id) => id !== learnerId);
+      }
+    });
+  }
+
+  function syncClassEnrollments(state, classId, newLearnerIds) {
+    const uniqueLearnerIds = Array.from(new Set(newLearnerIds || []));
+    state.learners.forEach((learner) => {
+      const hasClass = learner.classIds.includes(classId);
+      const shouldHave = uniqueLearnerIds.includes(learner.id);
+      if (shouldHave && !hasClass) {
+        learner.classIds.push(classId);
+      } else if (!shouldHave && hasClass) {
+        learner.classIds = learner.classIds.filter((id) => id !== classId);
+      }
+    });
+  }
+
+  CLC.dataService = {
+    getTodayISO,
+
+    getState() {
+      return clone(loadState());
+    },
+
+    resetToSampleData() {
+      const fresh = CLC.getSampleData();
+      saveState(fresh);
+      return clone(fresh);
+    },
+
+    exportBackupJson() {
+      return JSON.stringify(loadState(), null, 2);
+    },
+
+    /* ---------------- Learners ---------------- */
+    getLearners() {
+      return clone(loadState().learners);
+    },
+
+    getLearnerById(id) {
+      return clone(loadState().learners.find((l) => l.id === id) || null);
+    },
+
+    saveLearner(payload) {
+      const state = loadState();
+      const classIds = Array.from(new Set(payload.classIds || []));
+      let saved;
+
+      if (payload.id) {
+        const idx = state.learners.findIndex((l) => l.id === payload.id);
+        if (idx === -1) throw new Error('Learner not found.');
+        saved = {
+          ...state.learners[idx],
+          ...payload,
+          classIds
+        };
+        state.learners[idx] = saved;
+        pushUpdate(state, `Updated learner profile for ${saved.name}`, 'learner');
+      } else {
+        saved = {
+          id: generateId('lrn'),
+          name: payload.name,
+          ageOrGrade: payload.ageOrGrade,
+          phone: payload.phone || '',
+          email: payload.email || '',
+          guardianContact: payload.guardianContact || '',
+          enrollmentDate: payload.enrollmentDate || getTodayISO(),
+          classIds,
+          notes: payload.notes || ''
+        };
+        state.learners.unshift(saved);
+        pushUpdate(state, `Enrolled new learner ${saved.name}`, 'learner');
+      }
+
+      syncLearnerEnrollments(state, saved.id, saved.classIds);
+      saveState(state);
+      return clone(saved);
+    },
+
+    deleteLearner(id) {
+      const state = loadState();
+      const target = state.learners.find((l) => l.id === id);
+      if (!target) return false;
+
+      state.learners = state.learners.filter((l) => l.id !== id);
+      state.classes.forEach((cls) => {
+        cls.learnerIds = cls.learnerIds.filter((lid) => lid !== id);
+      });
+      state.attendance.forEach((session) => {
+        if (session.records && session.records[id]) {
+          delete session.records[id];
+        }
+      });
+
+      pushUpdate(state, `Removed learner profile for ${target.name}`, 'learner');
+      saveState(state);
+      return true;
+    },
+
+    /* ---------------- Classes ---------------- */
+    getClasses() {
+      return clone(loadState().classes);
+    },
+
+    getClassById(id) {
+      return clone(loadState().classes.find((c) => c.id === id) || null);
+    },
+
+    saveClass(payload) {
+      const state = loadState();
+      const learnerIds = Array.from(new Set(payload.learnerIds || []));
+      let saved;
+
+      if (payload.id) {
+        const idx = state.classes.findIndex((c) => c.id === payload.id);
+        if (idx === -1) throw new Error('Class not found.');
+        saved = {
+          ...state.classes[idx],
+          ...payload,
+          learnerIds
+        };
+        state.classes[idx] = saved;
+        pushUpdate(state, `Updated class details for ${saved.name}`, 'class');
+      } else {
+        saved = {
+          id: generateId('cls'),
+          name: payload.name,
+          subject: payload.subject,
+          schedule: payload.schedule,
+          room: payload.room,
+          instructorId: payload.instructorId || '',
+          learnerIds,
+          description: payload.description || ''
+        };
+        state.classes.unshift(saved);
+        pushUpdate(state, `Created new class "${saved.name}"`, 'class');
+      }
+
+      syncClassEnrollments(state, saved.id, saved.learnerIds);
+      saveState(state);
+      return clone(saved);
+    },
+
+    deleteClass(id) {
+      const state = loadState();
+      const target = state.classes.find((c) => c.id === id);
+      if (!target) return false;
+
+      state.classes = state.classes.filter((c) => c.id !== id);
+      state.learners.forEach((learner) => {
+        learner.classIds = learner.classIds.filter((cid) => cid !== id);
+      });
+      state.attendance = state.attendance.filter((a) => a.classId !== id);
+
+      pushUpdate(state, `Removed class "${target.name}"`, 'class');
+      saveState(state);
+      return true;
+    },
+
+    /* ---------------- Volunteers ---------------- */
+    getVolunteers() {
+      return clone(loadState().volunteers);
+    },
+
+    saveVolunteer(payload) {
+      const state = loadState();
+      const assignedClassIds = Array.from(new Set(payload.assignedClassIds || []));
+      const subjects = Array.isArray(payload.subjects) ? payload.subjects : [];
+      let saved;
+
+      if (payload.id) {
+        const idx = state.volunteers.findIndex((v) => v.id === payload.id);
+        if (idx === -1) throw new Error('Volunteer not found.');
+        saved = {
+          id: payload.id,
+          name: payload.name,
+          email: payload.email || '',
+          phone: payload.phone || '',
+          subjects,
+          availability: payload.availability || '',
+          status: payload.status || 'Active',
+          notes: payload.notes || ''
+        };
+        state.volunteers[idx] = saved;
+        pushUpdate(state, `Updated volunteer profile for ${saved.name}`, 'volunteer');
+      } else {
+        saved = {
+          id: generateId('vol'),
+          name: payload.name,
+          email: payload.email || '',
+          phone: payload.phone || '',
+          subjects,
+          availability: payload.availability || '',
+          status: payload.status || 'Active',
+          notes: payload.notes || ''
+        };
+        state.volunteers.unshift(saved);
+        pushUpdate(state, `Added new volunteer instructor ${saved.name}`, 'volunteer');
+      }
+
+      // Sync class instructor assignments if provided
+      if (Array.isArray(payload.assignedClassIds)) {
+        state.classes.forEach((cls) => {
+          if (assignedClassIds.includes(cls.id)) {
+            cls.instructorId = saved.id;
+          } else if (cls.instructorId === saved.id) {
+            cls.instructorId = '';
+          }
+        });
+      }
+
+      saveState(state);
+      return clone(saved);
+    },
+
+    deleteVolunteer(id) {
+      const state = loadState();
+      const target = state.volunteers.find((v) => v.id === id);
+      if (!target) return false;
+
+      state.volunteers = state.volunteers.filter((v) => v.id !== id);
+      state.classes.forEach((cls) => {
+        if (cls.instructorId === id) {
+          cls.instructorId = '';
+        }
+      });
+
+      pushUpdate(state, `Removed volunteer ${target.name}`, 'volunteer');
+      saveState(state);
+      return true;
+    },
+
+    /* ---------------- Attendance ---------------- */
+    getAttendanceSessions() {
+      return clone(loadState().attendance);
+    },
+
+    getAttendanceSession(classId, date) {
+      const state = loadState();
+      const session = state.attendance.find((a) => a.classId === classId && a.date === date);
+      return clone(session || null);
+    },
+
+    saveAttendanceSession(classId, date, records) {
+      const state = loadState();
+      const cls = state.classes.find((c) => c.id === classId);
+      const id = `${classId}__${date}`;
+      const existingIdx = state.attendance.findIndex((a) => a.id === id);
+
+      const session = {
+        id,
+        classId,
+        date,
+        records: { ...records },
+        updatedAt: new Date().toISOString()
+      };
+
+      if (existingIdx >= 0) {
+        state.attendance[existingIdx] = session;
+      } else {
+        state.attendance.unshift(session);
+      }
+
+      const values = Object.values(records);
+      const presentCount = values.filter((v) => v === 'present').length;
+      const lateCount = values.filter((v) => v === 'late').length;
+      const absentCount = values.filter((v) => v === 'absent').length;
+      const className = cls ? cls.name : 'Class';
+
+      pushUpdate(
+        state,
+        `Saved attendance for ${className} (${date}): ${presentCount} present, ${lateCount} late, ${absentCount} absent`,
+        'attendance'
+      );
+
+      saveState(state);
+      return clone(session);
+    },
+
+    /* ---------------- Reminders ---------------- */
+    addReminder(text, dueLabel) {
+      const state = loadState();
+      const reminder = {
+        id: generateId('rem'),
+        text: text.trim(),
+        dueLabel: dueLabel || 'Reminder',
+        completed: false
+      };
+      state.reminders.unshift(reminder);
+      saveState(state);
+      return clone(reminder);
+    },
+
+    toggleReminder(id) {
+      const state = loadState();
+      const rem = state.reminders.find((r) => r.id === id);
+      if (rem) {
+        rem.completed = !rem.completed;
+        saveState(state);
+      }
+      return clone(rem || null);
+    },
+
+    deleteReminder(id) {
+      const state = loadState();
+      state.reminders = state.reminders.filter((r) => r.id !== id);
+      saveState(state);
+    }
+  };
+})(window);
+
+
+// === js\utils\dom.js ===
+/**
+ * Shared UI, formatting, modal, and toast helpers.
+ */
+(function (global) {
+  const CLC = (global.CLC = global.CLC || {});
+
+  function escapeHtml(str) {
+    if (str === null || str === undefined) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function formatDisplayDate(isoDate) {
+    if (!isoDate) return 'â€”';
+    const parts = isoDate.split('-');
+    if (parts.length !== 3) return isoDate;
+    const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    if (Number.isNaN(d.getTime())) return isoDate;
+    return d.toLocaleDateString(undefined, {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric'
+    });
+  }
+
+  function getInitials(name) {
+    if (!name) return '?';
+    const words = name.trim().split(/\s+/);
+    if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+    return (words[0][0] + words[words.length - 1][0]).toUpperCase();
+  }
+
+  function getAvatarTone(seedStr) {
+    const tones = ['avatar-warm', 'avatar-teal', 'avatar-amber', 'avatar-green'];
+    let sum = 0;
+    for (let i = 0; i < (seedStr || '').length; i += 1) {
+      sum += seedStr.charCodeAt(i);
+    }
+    return tones[sum % tones.length];
+  }
+
+  /* ---------------- Toast Notifications ---------------- */
+  function showToast(message, tone = 'success') {
+    const region = document.getElementById('toast-region');
+    if (!region) return;
+
+    const toast = document.createElement('div');
+    toast.className = `toast toast-${tone}`;
+    toast.setAttribute('role', 'status');
+    toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+    region.appendChild(toast);
+
+    setTimeout(() => {
+      toast.style.opacity = '0';
+      toast.style.transform = 'translateY(8px)';
+      toast.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
+      setTimeout(() => toast.remove(), 220);
+    }, 3400);
+  }
+
+  /* ---------------- Accessible Modal ---------------- */
+  let lastFocusedElement = null;
+
+  function openModal({ title, contentHtml, onMount }) {
+    const backdrop = document.getElementById('modal-backdrop');
+    const titleEl = document.getElementById('modal-title');
+    const bodyEl = document.getElementById('modal-body');
+    if (!backdrop || !titleEl || !bodyEl) return;
+
+    lastFocusedElement = document.activeElement;
+    titleEl.textContent = title;
+    bodyEl.innerHTML = contentHtml;
+    backdrop.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+
+    if (typeof onMount === 'function') {
+      onMount(bodyEl, closeModal);
+    }
+
+    const firstInput = bodyEl.querySelector('input, select, textarea, button');
+    if (firstInput) {
+      setTimeout(() => firstInput.focus(), 20);
+    }
+  }
+
+  function closeModal() {
+    const backdrop = document.getElementById('modal-backdrop');
+    const bodyEl = document.getElementById('modal-body');
+    if (!backdrop) return;
+
+    backdrop.classList.add('hidden');
+    if (bodyEl) bodyEl.innerHTML = '';
+    document.body.style.overflow = '';
+
+    if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+      lastFocusedElement.focus();
+      lastFocusedElement = null;
+    }
+  }
+
+  function confirmDialog({ title, message, confirmLabel = 'Confirm', danger = true, onConfirm }) {
+    openModal({
+      title,
+      contentHtml: `
+        <p style="color: var(--text-secondary); margin-bottom: 0.75rem;">${escapeHtml(message)}</p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="confirm-cancel-btn">Cancel</button>
+          <button type="button" class="btn ${danger ? 'btn-danger' : 'btn-primary'}" id="confirm-ok-btn">${escapeHtml(confirmLabel)}</button>
+        </div>
+      `,
+      onMount(bodyEl, close) {
+        bodyEl.querySelector('#confirm-cancel-btn').addEventListener('click', close);
+        bodyEl.querySelector('#confirm-ok-btn').addEventListener('click', () => {
+          close();
+          onConfirm();
+        });
+      }
+    });
+  }
+
+  function emptyStateHtml({ title, description, buttonLabel, buttonId }) {
+    return `
+      <div class="empty-state">
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M9 10h.01" />
+            <path d="M15 10h.01" />
+            <path d="M9.5 15a3.5 3.5 0 0 0 5 0" />
+          </svg>
+        </div>
+        <h3 class="empty-title">${escapeHtml(title)}</h3>
+        <p class="empty-desc">${escapeHtml(description)}</p>
+        ${
+          buttonLabel
+            ? `<button type="button" id="${escapeHtml(buttonId)}" class="btn btn-primary">${escapeHtml(buttonLabel)}</button>`
+            : ''
+        }
+      </div>
+    `;
+  }
+
+  CLC.dom = {
+    escapeHtml,
+    formatDisplayDate,
+    getInitials,
+    getAvatarTone,
+    showToast,
+    openModal,
+    closeModal,
+    confirmDialog,
+    emptyStateHtml
+  };
+})(window);
+
+
+// === js\views\dashboardView.js ===
+/**
+ * Dashboard View: overview metrics, quick actions, class snapshot, reminders, and recent updates.
+ */
+(function (global) {
+  const CLC = (global.CLC = global.CLC || {});
+
+  CLC.views = CLC.views || {};
+
+  CLC.views.renderDashboard = function renderDashboard(container, navigate) {
+    const { dataService, dom } = CLC;
+    const { escapeHtml } = dom;
+    const state = dataService.getState();
+    const today = dataService.getTodayISO();
+
+    const totalLearners = state.learners.length;
+    const classesRunning = state.classes.length;
+    const activeVolunteers = state.volunteers.filter((v) => v.status === 'Active').length;
+
+    // Compute today's attendance across any sessions saved for today
+    const todaySessions = state.attendance.filter((s) => s.date === today);
+    let todayTotalMarked = 0;
+    let todayAttended = 0;
+    todaySessions.forEach((session) => {
+      Object.values(session.records || {}).forEach((status) => {
+        if (status === 'present' || status === 'late' || status === 'absent') {
+          todayTotalMarked += 1;
+          if (status === 'present' || status === 'late') {
+            todayAttended += 1;
+          }
+        }
+      });
+    });
+
+    const todayRateText =
+      todayTotalMarked > 0
+        ? `${Math.round((todayAttended / todayTotalMarked) * 100)}%`
+        : 'â€”';
+    const todayMetaText =
+      todayTotalMarked > 0
+        ? `${todayAttended} of ${todayTotalMarked} marked present/late (${todaySessions.length} ${todaySessions.length === 1 ? 'class' : 'classes'})`
+        : 'No attendance saved yet today';
+
+    const volunteerMap = new Map(state.volunteers.map((v) => [v.id, v]));
+
+    container.innerHTML = `
+      <header class="page-header">
+        <div>
+          <h1 class="page-title">Staff Dashboard</h1>
+          <p class="page-subtitle">Welcome back! Here is todayâ€™s snapshot for Oakwood Community Learning Center.</p>
+        </div>
+      </header>
+
+      <section class="welcome-banner" aria-label="Quick actions">
+        <div>
+          <h2>Ready for todayâ€™s sessions?</h2>
+          <p>Jump straight into taking attendance, enrolling a new learner, or updating class schedules.</p>
+        </div>
+        <div class="quick-actions">
+          <button type="button" class="btn btn-primary" data-dash-action="attendance">Take Todayâ€™s Attendance</button>
+          <button type="button" class="btn btn-secondary" data-dash-action="add-learner">+ Add Learner</button>
+          <button type="button" class="btn btn-outline" data-dash-action="add-class">+ New Class</button>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Center summary statistics">
+        <article class="stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Total Learners</span>
+            <span class="stat-icon warm" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </span>
+          </div>
+          <div class="stat-value">${totalLearners}</div>
+          <div class="stat-meta">Enrolled community learners</div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Classes Running</span>
+            <span class="stat-icon teal" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+              </svg>
+            </span>
+          </div>
+          <div class="stat-value">${classesRunning}</div>
+          <div class="stat-meta">Active weekly programs</div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Todayâ€™s Attendance</span>
+            <span class="stat-icon green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11l3 3L22 4" />
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+              </svg>
+            </span>
+          </div>
+          <div class="stat-value">${todayRateText}</div>
+          <div class="stat-meta">${escapeHtml(todayMetaText)}</div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Active Volunteers</span>
+            <span class="stat-icon amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+              </svg>
+            </span>
+          </div>
+          <div class="stat-value">${activeVolunteers}</div>
+          <div class="stat-meta">${state.volunteers.length} total volunteer instructors</div>
+        </article>
+      </section>
+
+      <div class="dashboard-grid">
+        <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+          <section class="card" aria-labelledby="dash-reminders-heading">
+            <div class="card-header">
+              <h2 id="dash-reminders-heading" class="card-title">Staff Reminders</h2>
+              <span class="badge badge-neutral">${state.reminders.filter((r) => !r.completed).length} open</span>
+            </div>
+
+            <form id="dashboard-reminder-form" class="reminder-add-form">
+              <label for="new-reminder-input" class="skip-link">Add a staff reminder</label>
+              <input
+                type="text"
+                id="new-reminder-input"
+                class="form-control"
+                placeholder="Add a reminder (e.g., Print ESL handouts)..."
+                maxlength="140"
+                required
+              />
+              <button type="submit" class="btn btn-primary">Add</button>
+            </form>
+
+            ${
+              state.reminders.length === 0
+                ? `<p style="color: var(--text-muted); font-size: 0.92rem;">No reminders yet. Add a note above to keep the team aligned.</p>`
+                : `<ul class="reminder-list">
+                    ${state.reminders
+                      .map(
+                        (rem) => `
+                        <li class="reminder-item ${rem.completed ? 'completed' : ''}">
+                          <label class="reminder-label">
+                            <input type="checkbox" data-toggle-reminder="${escapeHtml(rem.id)}" ${rem.completed ? 'checked' : ''} />
+                            <span>
+                              <span class="reminder-text">${escapeHtml(rem.text)}</span>
+                              <span class="reminder-due">${escapeHtml(rem.dueLabel)}</span>
+                            </span>
+                          </label>
+                          <button
+                            type="button"
+                            class="btn btn-ghost btn-sm"
+                            data-delete-reminder="${escapeHtml(rem.id)}"
+                            aria-label="Remove reminder"
+                            title="Remove reminder"
+                          >
+                            &times;
+                          </button>
+                        </li>
+                      `
+                      )
+                      .join('')}
+                  </ul>`
+            }
+          </section>
+
+          <section class="card" aria-labelledby="dash-classes-heading">
+            <div class="card-header">
+              <h2 id="dash-classes-heading" class="card-title">Classes at a Glance</h2>
+              <button type="button" class="btn btn-ghost btn-sm" data-nav-go="classes">View all</button>
+            </div>
+            ${
+              state.classes.length === 0
+                ? `<p style="color: var(--text-muted);">No classes scheduled yet. Create your first class to get started.</p>`
+                : `<ul class="schedule-list">
+                    ${state.classes
+                      .slice(0, 5)
+                      .map((cls) => {
+                        const instructor = volunteerMap.get(cls.instructorId);
+                        return `
+                          <li class="schedule-item">
+                            <div>
+                              <div style="font-weight: 700;">${escapeHtml(cls.name)}</div>
+                              <div class="person-meta">
+                                ${escapeHtml(cls.schedule)} &middot; ${escapeHtml(cls.room)} &middot;
+                                ${instructor ? escapeHtml(instructor.name) : 'Volunteer needed'}
+                              </div>
+                            </div>
+                            <button
+                              type="button"
+                              class="btn btn-outline btn-sm"
+                              data-take-attendance="${escapeHtml(cls.id)}"
+                            >
+                              Attendance
+                            </button>
+                          </li>
+                        `;
+                      })
+                      .join('')}
+                  </ul>`
+            }
+          </section>
+        </div>
+
+        <section class="card" aria-labelledby="dash-updates-heading">
+          <div class="card-header">
+            <h2 id="dash-updates-heading" class="card-title">Recent Updates</h2>
+            <span class="badge badge-teal">Activity Log</span>
+          </div>
+          ${
+            state.updates.length === 0
+              ? `<p style="color: var(--text-muted);">No recent activity yet.</p>`
+              : `<ul class="updates-list">
+                  ${state.updates
+                    .slice(0, 8)
+                    .map((upd) => {
+                      const dotClass =
+                        upd.category === 'attendance'
+                          ? 'green'
+                          : upd.category === 'class' || upd.category === 'volunteer'
+                          ? 'teal'
+                          : '';
+                      return `
+                        <li class="update-item">
+                          <span class="update-dot ${dotClass}" aria-hidden="true"></span>
+                          <div>
+                            <div class="update-title">${escapeHtml(upd.text)}</div>
+                            <div class="update-time">${escapeHtml(upd.timeLabel || 'Recent')}</div>
+                          </div>
+                        </li>
+                      `;
+                    })
+                    .join('')}
+                </ul>`
+          }
+        </section>
+      </div>
+    `;
+
+    // Quick action bindings
+    container.querySelectorAll('[data-dash-action]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const action = btn.getAttribute('data-dash-action');
+        if (action === 'attendance') navigate('attendance');
+        if (action === 'add-learner') navigate('learners', { openNew: true });
+        if (action === 'add-class') navigate('classes', { openNew: true });
+      });
+    });
+
+    container.querySelectorAll('[data-nav-go]').forEach((btn) => {
+      btn.addEventListener('click', () => navigate(btn.getAttribute('data-nav-go')));
+    });
+
+    container.querySelectorAll('[data-take-attendance]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        navigate('attendance', { classId: btn.getAttribute('data-take-attendance') });
+      });
+    });
+
+    // Reminder form & toggles
+    const remForm = container.querySelector('#dashboard-reminder-form');
+    if (remForm) {
+      remForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = container.querySelector('#new-reminder-input');
+        const text = input.value.trim();
+        if (!text) return;
+        dataService.addReminder(text, 'Today');
+        dom.showToast('Reminder added.');
+        renderDashboard(container, navigate);
+      });
+    }
+
+    container.querySelectorAll('[data-toggle-reminder]').forEach((cb) => {
+      cb.addEventListener('change', () => {
+        dataService.toggleReminder(cb.getAttribute('data-toggle-reminder'));
+        renderDashboard(container, navigate);
+      });
+    });
+
+    container.querySelectorAll('[data-delete-reminder]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        dataService.deleteReminder(btn.getAttribute('data-delete-reminder'));
+        dom.showToast('Reminder removed.', 'warning');
+        renderDashboard(container, navigate);
+      });
+    });
+  };
+})(window);
+
+
+// === js\views\learnersView.js ===
+/**
+ * Learners View: search, filter, view profile, add/edit learner, and delete.
+ */
+(function (global) {
+  const CLC = (global.CLC = global.CLC || {});
+  CLC.views = CLC.views || {};
+
+  let searchQuery = '';
+  let classFilter = 'all';
+
+  function openLearnerFormModal(learner, onSaved) {
+    const { dataService, dom } = CLC;
+    const { escapeHtml } = dom;
+    const classes = dataService.getClasses();
+    const isEdit = Boolean(learner);
+    const current = learner || {
+      name: '',
+      ageOrGrade: '',
+      phone: '',
+      email: '',
+      guardianContact: '',
+      enrollmentDate: dataService.getTodayISO(),
+      classIds: [],
+      notes: ''
+    };
+
+    dom.openModal({
+      title: isEdit ? `Edit Learner: ${current.name}` : 'Add New Learner',
+      contentHtml: `
+        <form id="learner-form" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="lrn-name">Full Name <span class="required">*</span></label>
+              <input id="lrn-name" name="name" type="text" class="form-control" required placeholder="e.g., Rosa Alvarez" value="${escapeHtml(current.name)}" />
+              <span class="form-error hidden" id="err-lrn-name"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="lrn-age">Age or Grade <span class="required">*</span></label>
+              <input id="lrn-age" name="ageOrGrade" type="text" class="form-control" required placeholder="e.g., Grade 7 or Age 42" value="${escapeHtml(current.ageOrGrade)}" />
+              <span class="form-error hidden" id="err-lrn-age"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="lrn-phone">Phone Number</label>
+              <input id="lrn-phone" name="phone" type="tel" class="form-control" placeholder="e.g., (555) 312-9041" value="${escapeHtml(current.phone)}" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="lrn-email">Email Address</label>
+              <input id="lrn-email" name="email" type="email" class="form-control" placeholder="e.g., name@example.com" value="${escapeHtml(current.email)}" />
+              <span class="form-error hidden" id="err-lrn-email"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="lrn-date">Enrollment Date <span class="required">*</span></label>
+              <input id="lrn-date" name="enrollmentDate" type="date" class="form-control" required value="${escapeHtml(current.enrollmentDate)}" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="lrn-guardian">Parent / Emergency Contact</label>
+              <input id="lrn-guardian" name="guardianContact" type="text" class="form-control" placeholder="Optional for youth or emergencies" value="${escapeHtml(current.guardianContact)}" />
+            </div>
+
+            <div class="form-group full">
+              <span class="form-label">Enrolled Classes</span>
+              <span class="form-help">Select any classes this learner is attending.</span>
+              ${
+                classes.length === 0
+                  ? `<p class="form-help">No classes created yet. You can enroll this learner after adding classes.</p>`
+                  : `<div class="checkbox-grid">
+                      ${classes
+                        .map(
+                          (cls) => `
+                          <label class="checkbox-card">
+                            <input type="checkbox" name="classIds" value="${escapeHtml(cls.id)}" ${
+                            current.classIds.includes(cls.id) ? 'checked' : ''
+                          } />
+                            <span>
+                              <strong>${escapeHtml(cls.name)}</strong><br />
+                              <span style="color: var(--text-muted); font-size: 0.78rem;">${escapeHtml(cls.schedule)}</span>
+                            </span>
+                          </label>
+                        `
+                        )
+                        .join('')}
+                    </div>`
+              }
+            </div>
+
+            <div class="form-group full">
+              <label class="form-label" for="lrn-notes">Helpful Notes</label>
+              <textarea id="lrn-notes" name="notes" rows="2" class="form-control" placeholder="Learning goals, language preference, or support notes...">${escapeHtml(current.notes)}</textarea>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline" id="lrn-cancel-btn">Cancel</button>
+            <button type="submit" class="btn btn-primary">${isEdit ? 'Save Changes' : 'Enroll Learner'}</button>
+          </div>
+        </form>
+      `,
+      onMount(bodyEl, close) {
+        bodyEl.querySelector('#lrn-cancel-btn').addEventListener('click', close);
+        const form = bodyEl.querySelector('#learner-form');
+
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nameInput = form.querySelector('#lrn-name');
+          const ageInput = form.querySelector('#lrn-age');
+          const emailInput = form.querySelector('#lrn-email');
+          const errName = form.querySelector('#err-lrn-name');
+          const errAge = form.querySelector('#err-lrn-age');
+          const errEmail = form.querySelector('#err-lrn-email');
+
+          [errName, errAge, errEmail].forEach((el) => el.classList.add('hidden'));
+          [nameInput, ageInput, emailInput].forEach((el) => el.classList.remove('is-invalid'));
+
+          let valid = true;
+          if (!nameInput.value.trim()) {
+            errName.textContent = 'Please enter the learnerâ€™s full name.';
+            errName.classList.remove('hidden');
+            nameInput.classList.add('is-invalid');
+            valid = false;
+          }
+          if (!ageInput.value.trim()) {
+            errAge.textContent = 'Please enter an age or grade level.';
+            errAge.classList.remove('hidden');
+            ageInput.classList.add('is-invalid');
+            valid = false;
+          }
+          const emailVal = emailInput.value.trim();
+          if (emailVal && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+            errEmail.textContent = 'Please enter a valid email address or leave blank.';
+            errEmail.classList.remove('hidden');
+            emailInput.classList.add('is-invalid');
+            valid = false;
+          }
+          if (!valid) return;
+
+          const selectedClassIds = Array.from(form.querySelectorAll('input[name="classIds"]:checked')).map(
+            (cb) => cb.value
+          );
+
+          dataService.saveLearner({
+            id: isEdit ? current.id : undefined,
+            name: nameInput.value.trim(),
+            ageOrGrade: ageInput.value.trim(),
+            phone: form.querySelector('#lrn-phone').value.trim(),
+            email: emailVal,
+            guardianContact: form.querySelector('#lrn-guardian').value.trim(),
+            enrollmentDate: form.querySelector('#lrn-date').value || dataService.getTodayISO(),
+            classIds: selectedClassIds,
+            notes: form.querySelector('#lrn-notes').value.trim()
+          });
+
+          close();
+          dom.showToast(isEdit ? `Updated ${nameInput.value.trim()}â€™s profile.` : `${nameInput.value.trim()} enrolled!`);
+          onSaved();
+        });
+      }
+    });
+  }
+
+  function openLearnerDetailModal(learnerId, onAction) {
+    const { dataService, dom } = CLC;
+    const { escapeHtml, formatDisplayDate } = dom;
+    const state = dataService.getState();
+    const learner = state.learners.find((l) => l.id === learnerId);
+    if (!learner) return;
+
+    const enrolledClasses = state.classes.filter((c) => learner.classIds.includes(c.id));
+
+    // Calculate learner attendance counts
+    let present = 0;
+    let late = 0;
+    let absent = 0;
+    state.attendance.forEach((session) => {
+      const status = session.records && session.records[learner.id];
+      if (status === 'present') present += 1;
+      if (status === 'late') late += 1;
+      if (status === 'absent') absent += 1;
+    });
+
+    dom.openModal({
+      title: learner.name,
+      contentHtml: `
+        <div class="detail-list">
+          <div>
+            <div class="detail-item-label">Age or Grade</div>
+            <div class="detail-item-value">${escapeHtml(learner.ageOrGrade)}</div>
+          </div>
+          <div>
+            <div class="detail-item-label">Enrollment Date</div>
+            <div class="detail-item-value">${escapeHtml(formatDisplayDate(learner.enrollmentDate))}</div>
+          </div>
+          <div>
+            <div class="detail-item-label">Phone</div>
+            <div class="detail-item-value">${escapeHtml(learner.phone || 'Not provided')}</div>
+          </div>
+          <div>
+            <div class="detail-item-label">Email</div>
+            <div class="detail-item-value">${escapeHtml(learner.email || 'Not provided')}</div>
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <div class="detail-item-label">Parent / Emergency Contact</div>
+            <div class="detail-item-value">${escapeHtml(learner.guardianContact || 'None listed')}</div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 1.1rem;">
+          <div class="detail-item-label">Enrolled Classes (${enrolledClasses.length})</div>
+          ${
+            enrolledClasses.length === 0
+              ? `<p class="person-meta">Not enrolled in any classes yet.</p>`
+              : `<div class="badge-list" style="margin-top: 0.35rem;">
+                  ${enrolledClasses
+                    .map((c) => `<span class="badge badge-teal">${escapeHtml(c.name)} (${escapeHtml(c.schedule)})</span>`)
+                    .join('')}
+                </div>`
+          }
+        </div>
+
+        <div style="margin-bottom: 1.1rem;">
+          <div class="detail-item-label">Recorded Attendance Summary</div>
+          <div class="badge-list" style="margin-top: 0.35rem;">
+            <span class="badge badge-success">Present: ${present}</span>
+            <span class="badge badge-warning">Late: ${late}</span>
+            <span class="badge badge-danger">Absent: ${absent}</span>
+          </div>
+        </div>
+
+        ${
+          learner.notes
+            ? `<div style="background: var(--bg-page); padding: 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+                <div class="detail-item-label">Staff Notes</div>
+                <div class="detail-item-value">${escapeHtml(learner.notes)}</div>
+              </div>`
+            : ''
+        }
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="view-lrn-close">Close</button>
+          <button type="button" class="btn btn-primary" id="view-lrn-edit">Edit Profile</button>
+        </div>
+      `,
+      onMount(bodyEl, close) {
+        bodyEl.querySelector('#view-lrn-close').addEventListener('click', close);
+        bodyEl.querySelector('#view-lrn-edit').addEventListener('click', () => {
+          close();
+          openLearnerFormModal(learner, onAction);
+        });
+      }
+    });
+  }
+
+  CLC.views.renderLearners = function renderLearners(container, navigate, params = {}) {
+    const { dataService, dom } = CLC;
+    const { escapeHtml, formatDisplayDate, getInitials, getAvatarTone } = dom;
+    const state = dataService.getState();
+    const classMap = new Map(state.classes.map((c) => [c.id, c]));
+
+    const query = searchQuery.trim().toLowerCase();
+    const filtered = state.learners.filter((l) => {
+      const matchesClass = classFilter === 'all' || l.classIds.includes(classFilter);
+      if (!matchesClass) return false;
+      if (!query) return true;
+      return (
+        l.name.toLowerCase().includes(query) ||
+        l.ageOrGrade.toLowerCase().includes(query) ||
+        (l.phone || '').toLowerCase().includes(query) ||
+        (l.email || '').toLowerCase().includes(query) ||
+        (l.guardianContact || '').toLowerCase().includes(query)
+      );
+    });
+
+    container.innerHTML = `
+      <header class="page-header">
+        <div>
+          <h1 class="page-title">Learners</h1>
+          <p class="page-subtitle">Manage learner profiles, contact info, and class enrollments (${state.learners.length} total).</p>
+        </div>
+        <button type="button" id="btn-add-learner" class="btn btn-primary">+ Add Learner</button>
+      </header>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <label for="learner-search-input" class="skip-link">Search learners</label>
+          <input
+            type="search"
+            id="learner-search-input"
+            class="search-input"
+            placeholder="Search by name, age/grade, phone, or email..."
+            value="${escapeHtml(searchQuery)}"
+          />
+        </div>
+
+        <label for="learner-class-filter" class="skip-link">Filter by class</label>
+        <select id="learner-class-filter" class="filter-select">
+          <option value="all">All Classes</option>
+          ${state.classes
+            .map(
+              (cls) =>
+                `<option value="${escapeHtml(cls.id)}" ${classFilter === cls.id ? 'selected' : ''}>${escapeHtml(cls.name)}</option>`
+            )
+            .join('')}
+        </select>
+      </div>
+
+      ${
+        state.learners.length === 0
+          ? dom.emptyStateHtml({
+              title: 'No learners enrolled yet',
+              description: 'Add your first learner profile to track contact information, enrollment dates, and class attendance.',
+              buttonLabel: '+ Add First Learner',
+              buttonId: 'empty-add-learner'
+            })
+          : filtered.length === 0
+          ? dom.emptyStateHtml({
+              title: 'No matching learners found',
+              description: 'Try adjusting your search words or clearing the class filter.',
+              buttonLabel: 'Clear Search & Filters',
+              buttonId: 'empty-clear-learner-filters'
+            })
+          : `
+            <div class="table-card">
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Learner</th>
+                      <th>Contact Details</th>
+                      <th>Enrolled</th>
+                      <th>Classes</th>
+                      <th style="text-align: right;">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${filtered
+                      .map((learner) => {
+                        const clsBadges = learner.classIds
+                          .map((cid) => classMap.get(cid))
+                          .filter(Boolean);
+                        return `
+                          <tr>
+                            <td>
+                              <div class="person-cell">
+                                <div class="avatar ${getAvatarTone(learner.id)}" aria-hidden="true">${escapeHtml(
+                          getInitials(learner.name)
+                        )}</div>
+                                <div>
+                                  <div class="person-name">${escapeHtml(learner.name)}</div>
+                                  <div class="person-meta">${escapeHtml(learner.ageOrGrade)}</div>
+                                </div>
+                              </div>
+                            </td>
+                            <td data-label="Contact">
+                              <div>${escapeHtml(learner.phone || 'No phone listed')}</div>
+                              <div class="person-meta">${escapeHtml(learner.email || learner.guardianContact || 'â€”')}</div>
+                            </td>
+                            <td data-label="Enrolled">${escapeHtml(formatDisplayDate(learner.enrollmentDate))}</td>
+                            <td data-label="Classes">
+                              ${
+                                clsBadges.length === 0
+                                  ? `<span class="badge badge-neutral">Not enrolled</span>`
+                                  : `<div class="badge-list">
+                                      ${clsBadges
+                                        .map((c) => `<span class="badge badge-teal">${escapeHtml(c.name)}</span>`)
+                                        .join('')}
+                                    </div>`
+                              }
+                            </td>
+                            <td>
+                              <div class="row-actions">
+                                <button type="button" class="btn btn-outline btn-sm" data-view-learner="${escapeHtml(learner.id)}">View</button>
+                                <button type="button" class="btn btn-outline btn-sm" data-edit-learner="${escapeHtml(learner.id)}">Edit</button>
+                                <button type="button" class="btn btn-danger-soft btn-sm" data-delete-learner="${escapeHtml(learner.id)}">Delete</button>
+                              </div>
+                            </td>
+                          </tr>
+                        `;
+                      })
+                      .join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `
+      }
+    `;
+
+    const rerender = () => renderLearners(container, navigate);
+
+    container.querySelector('#btn-add-learner').addEventListener('click', () => {
+      openLearnerFormModal(null, rerender);
+    });
+
+    const emptyAdd = container.querySelector('#empty-add-learner');
+    if (emptyAdd) {
+      emptyAdd.addEventListener('click', () => openLearnerFormModal(null, rerender));
+    }
+
+    const clearFiltersBtn = container.querySelector('#empty-clear-learner-filters');
+    if (clearFiltersBtn) {
+      clearFiltersBtn.addEventListener('click', () => {
+        searchQuery = '';
+        classFilter = 'all';
+        rerender();
+      });
+    }
+
+    const searchInput = container.querySelector('#learner-search-input');
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      const pos = e.target.selectionStart;
+      rerender();
+      const refreshed = container.querySelector('#learner-search-input');
+      if (refreshed) {
+        refreshed.focus();
+        refreshed.setSelectionRange(pos, pos);
+      }
+    });
+
+    container.querySelector('#learner-class-filter').addEventListener('change', (e) => {
+      classFilter = e.target.value;
+      rerender();
+    });
+
+    container.querySelectorAll('[data-view-learner]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        openLearnerDetailModal(btn.getAttribute('data-view-learner'), rerender);
+      });
+    });
+
+    container.querySelectorAll('[data-edit-learner]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = dataService.getLearnerById(btn.getAttribute('data-edit-learner'));
+        if (target) openLearnerFormModal(target, rerender);
+      });
+    });
+
+    container.querySelectorAll('[data-delete-learner]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = dataService.getLearnerById(btn.getAttribute('data-delete-learner'));
+        if (!target) return;
+        dom.confirmDialog({
+          title: 'Remove Learner Profile?',
+          message: `Are you sure you want to remove ${target.name}? They will also be unenrolled from their classes.`,
+          confirmLabel: 'Remove Learner',
+          onConfirm: () => {
+            dataService.deleteLearner(target.id);
+            dom.showToast(`Removed ${target.name}.`, 'warning');
+            rerender();
+          }
+        });
+      });
+    });
+
+    if (params.openNew) {
+      openLearnerFormModal(null, rerender);
+    }
+  };
+})(window);
+
+
+// === js\views\classesView.js ===
+/**
+ * Classes View: create and manage classes, assign volunteer instructors, and manage enrolled learners.
+ */
+(function (global) {
+  const CLC = (global.CLC = global.CLC || {});
+  CLC.views = CLC.views || {};
+
+  let searchQuery = '';
+  let subjectFilter = 'all';
+
+  function openClassFormModal(cls, onSaved) {
+    const { dataService, dom } = CLC;
+    const { escapeHtml } = dom;
+    const state = dataService.getState();
+    const isEdit = Boolean(cls);
+    const current = cls || {
+      name: '',
+      subject: '',
+      schedule: '',
+      room: '',
+      instructorId: '',
+      learnerIds: [],
+      description: ''
+    };
+
+    const commonSubjects = [
+      'English & ESL',
+      'Digital Skills',
+      'Math Tutoring',
+      'Reading & Literacy',
+      'Creative Coding',
+      'Citizenship Prep',
+      'Career Readiness',
+      'Youth STEM'
+    ];
+
+    dom.openModal({
+      title: isEdit ? `Edit Class: ${current.name}` : 'Create New Class',
+      contentHtml: `
+        <form id="class-form" novalidate>
+          <div class="form-grid">
+            <div class="form-group full">
+              <label class="form-label" for="cls-name">Class Name <span class="required">*</span></label>
+              <input id="cls-name" type="text" class="form-control" required placeholder="e.g., Everyday English Conversation" value="${escapeHtml(current.name)}" />
+              <span class="form-error hidden" id="err-cls-name"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="cls-subject">Subject <span class="required">*</span></label>
+              <input id="cls-subject" type="text" list="subject-suggestions" class="form-control" required placeholder="e.g., English & ESL" value="${escapeHtml(current.subject)}" />
+              <datalist id="subject-suggestions">
+                ${commonSubjects.map((s) => `<option value="${escapeHtml(s)}"></option>`).join('')}
+              </datalist>
+              <span class="form-error hidden" id="err-cls-subject"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="cls-room">Room / Location <span class="required">*</span></label>
+              <input id="cls-room" type="text" class="form-control" required placeholder="e.g., Room 102 (Maple)" value="${escapeHtml(current.room)}" />
+              <span class="form-error hidden" id="err-cls-room"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="cls-schedule">Schedule <span class="required">*</span></label>
+              <input id="cls-schedule" type="text" class="form-control" required placeholder="e.g., Tue & Thu, 10:00 AM - 11:30 AM" value="${escapeHtml(current.schedule)}" />
+              <span class="form-error hidden" id="err-cls-schedule"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="cls-instructor">Volunteer Instructor</label>
+              <select id="cls-instructor" class="form-control">
+                <option value="">Unassigned (Volunteer needed)</option>
+                ${state.volunteers
+                  .map(
+                    (vol) => `
+                    <option value="${escapeHtml(vol.id)}" ${current.instructorId === vol.id ? 'selected' : ''}>
+                      ${escapeHtml(vol.name)} (${escapeHtml(vol.status)})
+                    </option>
+                  `
+                  )
+                  .join('')}
+              </select>
+            </div>
+
+            <div class="form-group full">
+              <label class="form-label" for="cls-desc">Short Description</label>
+              <textarea id="cls-desc" rows="2" class="form-control" placeholder="What will learners practice in this class?">${escapeHtml(current.description)}</textarea>
+            </div>
+
+            <div class="form-group full">
+              <span class="form-label">Enrolled Learners (${current.learnerIds.length} selected)</span>
+              <span class="form-help">Check the learners who belong to this class roster.</span>
+              ${
+                state.learners.length === 0
+                  ? `<p class="form-help">No learners added yet. You can enroll learners anytime after creating this class.</p>`
+                  : `<div class="checkbox-grid">
+                      ${state.learners
+                        .map(
+                          (lrn) => `
+                          <label class="checkbox-card">
+                            <input type="checkbox" name="learnerIds" value="${escapeHtml(lrn.id)}" ${
+                            current.learnerIds.includes(lrn.id) ? 'checked' : ''
+                          } />
+                            <span>
+                              <strong>${escapeHtml(lrn.name)}</strong><br />
+                              <span style="color: var(--text-muted); font-size: 0.78rem;">${escapeHtml(lrn.ageOrGrade)}</span>
+                            </span>
+                          </label>
+                        `
+                        )
+                        .join('')}
+                    </div>`
+              }
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline" id="cls-cancel-btn">Cancel</button>
+            <button type="submit" class="btn btn-primary">${isEdit ? 'Save Class' : 'Create Class'}</button>
+          </div>
+        </form>
+      `,
+      onMount(bodyEl, close) {
+        bodyEl.querySelector('#cls-cancel-btn').addEventListener('click', close);
+        const form = bodyEl.querySelector('#class-form');
+
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nameInput = form.querySelector('#cls-name');
+          const subjectInput = form.querySelector('#cls-subject');
+          const roomInput = form.querySelector('#cls-room');
+          const scheduleInput = form.querySelector('#cls-schedule');
+
+          const checks = [
+            [nameInput, '#err-cls-name', 'Please enter a class name.'],
+            [subjectInput, '#err-cls-subject', 'Please enter a subject.'],
+            [roomInput, '#err-cls-room', 'Please enter a room or location.'],
+            [scheduleInput, '#err-cls-schedule', 'Please enter the class days and time.']
+          ];
+
+          let valid = true;
+          checks.forEach(([input, errSel, msg]) => {
+            const errEl = form.querySelector(errSel);
+            errEl.classList.add('hidden');
+            input.classList.remove('is-invalid');
+            if (!input.value.trim()) {
+              errEl.textContent = msg;
+              errEl.classList.remove('hidden');
+              input.classList.add('is-invalid');
+              valid = false;
+            }
+          });
+          if (!valid) return;
+
+          const selectedLearnerIds = Array.from(form.querySelectorAll('input[name="learnerIds"]:checked')).map(
+            (cb) => cb.value
+          );
+
+          dataService.saveClass({
+            id: isEdit ? current.id : undefined,
+            name: nameInput.value.trim(),
+            subject: subjectInput.value.trim(),
+            room: roomInput.value.trim(),
+            schedule: scheduleInput.value.trim(),
+            instructorId: form.querySelector('#cls-instructor').value,
+            description: form.querySelector('#cls-desc').value.trim(),
+            learnerIds: selectedLearnerIds
+          });
+
+          close();
+          dom.showToast(isEdit ? `Updated "${nameInput.value.trim()}".` : `Created class "${nameInput.value.trim()}".`);
+          onSaved();
+        });
+      }
+    });
+  }
+
+  function openClassRosterModal(classId, navigate, rerender) {
+    const { dataService, dom } = CLC;
+    const { escapeHtml } = dom;
+    const state = dataService.getState();
+    const cls = state.classes.find((c) => c.id === classId);
+    if (!cls) return;
+
+    const instructor = state.volunteers.find((v) => v.id === cls.instructorId);
+    const enrolledLearners = state.learners.filter((l) => cls.learnerIds.includes(l.id));
+
+    dom.openModal({
+      title: cls.name,
+      contentHtml: `
+        <div class="detail-list">
+          <div>
+            <div class="detail-item-label">Subject</div>
+            <div class="detail-item-value"><span class="badge badge-warm">${escapeHtml(cls.subject)}</span></div>
+          </div>
+          <div>
+            <div class="detail-item-label">Schedule</div>
+            <div class="detail-item-value">${escapeHtml(cls.schedule)}</div>
+          </div>
+          <div>
+            <div class="detail-item-label">Room</div>
+            <div class="detail-item-value">${escapeHtml(cls.room)}</div>
+          </div>
+          <div>
+            <div class="detail-item-label">Volunteer Instructor</div>
+            <div class="detail-item-value">${instructor ? escapeHtml(instructor.name) : '<span class="badge badge-warning">Volunteer needed</span>'}</div>
+          </div>
+        </div>
+
+        ${
+          cls.description
+            ? `<p style="color: var(--text-secondary); margin-bottom: 1rem;">${escapeHtml(cls.description)}</p>`
+            : ''
+        }
+
+        <div>
+          <div class="detail-item-label" style="margin-bottom: 0.45rem;">Enrolled Learners (${enrolledLearners.length})</div>
+          ${
+            enrolledLearners.length === 0
+              ? `<p class="person-meta">No learners are enrolled in this class yet.</p>`
+              : `<ul class="schedule-list">
+                  ${enrolledLearners
+                    .map(
+                      (lrn) => `
+                      <li class="schedule-item" style="padding: 0.65rem 0.85rem;">
+                        <div>
+                          <strong>${escapeHtml(lrn.name)}</strong>
+                          <span class="person-meta"> &middot; ${escapeHtml(lrn.ageOrGrade)}</span>
+                        </div>
+                        <span class="person-meta">${escapeHtml(lrn.phone || lrn.email || 'â€”')}</span>
+                      </li>
+                    `
+                    )
+                    .join('')}
+                </ul>`
+          }
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="roster-close-btn">Close</button>
+          <button type="button" class="btn btn-outline" id="roster-edit-btn">Edit Roster</button>
+          <button type="button" class="btn btn-primary" id="roster-attendance-btn">Take Attendance</button>
+        </div>
+      `,
+      onMount(bodyEl, close) {
+        bodyEl.querySelector('#roster-close-btn').addEventListener('click', close);
+        bodyEl.querySelector('#roster-edit-btn').addEventListener('click', () => {
+          close();
+          openClassFormModal(cls, rerender);
+        });
+        bodyEl.querySelector('#roster-attendance-btn').addEventListener('click', () => {
+          close();
+          navigate('attendance', { classId: cls.id });
+        });
+      }
+    });
+  }
+
+  CLC.views.renderClasses = function renderClasses(container, navigate, params = {}) {
+    const { dataService, dom } = CLC;
+    const { escapeHtml } = dom;
+    const state = dataService.getState();
+    const volunteerMap = new Map(state.volunteers.map((v) => [v.id, v]));
+
+    const subjects = Array.from(new Set(state.classes.map((c) => c.subject))).sort();
+    const query = searchQuery.trim().toLowerCase();
+
+    const filtered = state.classes.filter((cls) => {
+      const matchesSubject = subjectFilter === 'all' || cls.subject === subjectFilter;
+      if (!matchesSubject) return false;
+      if (!query) return true;
+      const instructor = volunteerMap.get(cls.instructorId);
+      const instructorName = instructor ? instructor.name.toLowerCase() : '';
+      return (
+        cls.name.toLowerCase().includes(query) ||
+        cls.subject.toLowerCase().includes(query) ||
+        cls.room.toLowerCase().includes(query) ||
+        cls.schedule.toLowerCase().includes(query) ||
+        instructorName.includes(query)
+      );
+    });
+
+    container.innerHTML = `
+      <header class="page-header">
+        <div>
+          <h1 class="page-title">Classes</h1>
+          <p class="page-subtitle">Organize learning programs, schedules, rooms, instructors, and learner rosters.</p>
+        </div>
+        <button type="button" id="btn-add-class" class="btn btn-primary">+ New Class</button>
+      </header>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <label for="class-search-input" class="skip-link">Search classes</label>
+          <input
+            type="search"
+            id="class-search-input"
+            class="search-input"
+            placeholder="Search by class name, subject, room, or instructor..."
+            value="${escapeHtml(searchQuery)}"
+          />
+        </div>
+
+        <label for="class-subject-filter" class="skip-link">Filter by subject</label>
+        <select id="class-subject-filter" class="filter-select">
+          <option value="all">All Subjects</option>
+          ${subjects
+            .map((sub) => `<option value="${escapeHtml(sub)}" ${subjectFilter === sub ? 'selected' : ''}>${escapeHtml(sub)}</option>`)
+            .join('')}
+        </select>
+      </div>
+
+      ${
+        state.classes.length === 0
+          ? dom.emptyStateHtml({
+              title: 'No classes created yet',
+              description: 'Set up your first class with a schedule, room, volunteer instructor, and learner roster.',
+              buttonLabel: '+ Create First Class',
+              buttonId: 'empty-add-class'
+            })
+          : filtered.length === 0
+          ? dom.emptyStateHtml({
+              title: 'No matching classes found',
+              description: 'Try clearing your search or choosing "All Subjects".',
+              buttonLabel: 'Reset Filters',
+              buttonId: 'empty-clear-class-filters'
+            })
+          : `
+            <div class="cards-grid">
+              ${filtered
+                .map((cls) => {
+                  const instructor = volunteerMap.get(cls.instructorId);
+                  return `
+                    <article class="card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;">
+                      <div>
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.6rem;">
+                          <span class="badge badge-warm">${escapeHtml(cls.subject)}</span>
+                          <span class="badge badge-teal">${cls.learnerIds.length} ${cls.learnerIds.length === 1 ? 'learner' : 'learners'}</span>
+                        </div>
+                        <h2 style="font-size: 1.18rem; margin-bottom: 0.45rem;">${escapeHtml(cls.name)}</h2>
+                        <div class="person-meta" style="display: flex; flex-direction: column; gap: 0.28rem;">
+                          <span><strong>When:</strong> ${escapeHtml(cls.schedule)}</span>
+                          <span><strong>Where:</strong> ${escapeHtml(cls.room)}</span>
+                          <span>
+                            <strong>Instructor:</strong>
+                            ${
+                              instructor
+                                ? escapeHtml(instructor.name)
+                                : `<span class="badge badge-warning" style="margin-left: 0.25rem;">Volunteer needed</span>`
+                            }
+                          </span>
+                        </div>
+                      </div>
+
+                      <div style="display: flex; flex-wrap: wrap; gap: 0.45rem; padding-top: 0.75rem; border-top: 1px solid var(--border-color);">
+                        <button type="button" class="btn btn-secondary btn-sm" data-cls-attendance="${escapeHtml(cls.id)}">Attendance</button>
+                        <button type="button" class="btn btn-outline btn-sm" data-cls-roster="${escapeHtml(cls.id)}">Roster</button>
+                        <button type="button" class="btn btn-outline btn-sm" data-cls-edit="${escapeHtml(cls.id)}">Edit</button>
+                        <button type="button" class="btn btn-danger-soft btn-sm" data-cls-delete="${escapeHtml(cls.id)}">Delete</button>
+                      </div>
+                    </article>
+                  `;
+                })
+                .join('')}
+            </div>
+          `
+      }
+    `;
+
+    const rerender = () => renderClasses(container, navigate);
+
+    container.querySelector('#btn-add-class').addEventListener('click', () => {
+      openClassFormModal(null, rerender);
+    });
+
+    const emptyAdd = container.querySelector('#empty-add-class');
+    if (emptyAdd) {
+      emptyAdd.addEventListener('click', () => openClassFormModal(null, rerender));
+    }
+
+    const clearFilters = container.querySelector('#empty-clear-class-filters');
+    if (clearFilters) {
+      clearFilters.addEventListener('click', () => {
+        searchQuery = '';
+        subjectFilter = 'all';
+        rerender();
+      });
+    }
+
+    const searchInput = container.querySelector('#class-search-input');
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      const pos = e.target.selectionStart;
+      rerender();
+      const refreshed = container.querySelector('#class-search-input');
+      if (refreshed) {
+        refreshed.focus();
+        refreshed.setSelectionRange(pos, pos);
+      }
+    });
+
+    container.querySelector('#class-subject-filter').addEventListener('change', (e) => {
+      subjectFilter = e.target.value;
+      rerender();
+    });
+
+    container.querySelectorAll('[data-cls-attendance]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        navigate('attendance', { classId: btn.getAttribute('data-cls-attendance') });
+      });
+    });
+
+    container.querySelectorAll('[data-cls-roster]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        openClassRosterModal(btn.getAttribute('data-cls-roster'), navigate, rerender);
+      });
+    });
+
+    container.querySelectorAll('[data-cls-edit]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cls = dataService.getClassById(btn.getAttribute('data-cls-edit'));
+        if (cls) openClassFormModal(cls, rerender);
+      });
+    });
+
+    container.querySelectorAll('[data-cls-delete]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cls = dataService.getClassById(btn.getAttribute('data-cls-delete'));
+        if (!cls) return;
+        dom.confirmDialog({
+          title: 'Delete Class?',
+          message: `Are you sure you want to delete "${cls.name}"? Enrolled learners will stay in the directory, and attendance records for this class will be removed.`,
+          confirmLabel: 'Delete Class',
+          onConfirm: () => {
+            dataService.deleteClass(cls.id);
+            dom.showToast(`Deleted class "${cls.name}".`, 'warning');
+            rerender();
+          }
+        });
+      });
+    });
+
+    if (params.openNew) {
+      openClassFormModal(null, rerender);
+    }
+  };
+})(window);
+
+
+// === js\views\attendanceView.js ===
+/**
+ * Attendance View: select class & date, mark Present / Absent / Late, save & summarize.
+ */
+(function (global) {
+  const CLC = (global.CLC = global.CLC || {});
+  CLC.views = CLC.views || {};
+
+  let selectedClassId = '';
+  let selectedDate = '';
+  let draftRecords = {};
+  let hasUnsavedChanges = false;
+
+  function loadSessionIntoDraft(classId, date) {
+    const { dataService } = CLC;
+    const cls = dataService.getClassById(classId);
+    const saved = dataService.getAttendanceSession(classId, date);
+    const nextDraft = {};
+
+    if (cls) {
+      cls.learnerIds.forEach((lid) => {
+        nextDraft[lid] = (saved && saved.records && saved.records[lid]) || '';
+      });
+    }
+    draftRecords = nextDraft;
+    hasUnsavedChanges = false;
+  }
+
+  CLC.views.renderAttendance = function renderAttendance(container, navigate, params = {}) {
+    const { dataService, dom } = CLC;
+    const { escapeHtml, formatDisplayDate, getInitials, getAvatarTone } = dom;
+    const state = dataService.getState();
+
+    if (!selectedDate) {
+      selectedDate = dataService.getTodayISO();
+    }
+
+    if (params.classId && state.classes.some((c) => c.id === params.classId)) {
+      selectedClassId = params.classId;
+      loadSessionIntoDraft(selectedClassId, selectedDate);
+    } else if (!selectedClassId || !state.classes.some((c) => c.id === selectedClassId)) {
+      selectedClassId = state.classes[0] ? state.classes[0].id : '';
+      if (selectedClassId) {
+        loadSessionIntoDraft(selectedClassId, selectedDate);
+      }
+    }
+
+    if (state.classes.length === 0) {
+      container.innerHTML = `
+        <header class="page-header">
+          <div>
+            <h1 class="page-title">Attendance</h1>
+            <p class="page-subtitle">Track daily attendance for each class session.</p>
+          </div>
+        </header>
+        ${dom.emptyStateHtml({
+          title: 'Create a class first',
+          description: 'Attendance is taken by class. Once you add a class and enroll learners, you can record attendance here.',
+          buttonLabel: 'Go to Classes',
+          buttonId: 'att-go-classes'
+        })}
+      `;
+      container.querySelector('#att-go-classes').addEventListener('click', () => navigate('classes'));
+      return;
+    }
+
+    const activeClass = state.classes.find((c) => c.id === selectedClassId);
+    const learnerMap = new Map(state.learners.map((l) => [l.id, l]));
+    const enrolledLearners = activeClass
+      ? activeClass.learnerIds.map((lid) => learnerMap.get(lid)).filter(Boolean)
+      : [];
+
+    const savedSession = dataService.getAttendanceSession(selectedClassId, selectedDate);
+
+    // Summary metrics for current class & date
+    let presentCount = 0;
+    let lateCount = 0;
+    let absentCount = 0;
+    let unmarkedCount = 0;
+
+    enrolledLearners.forEach((lrn) => {
+      const status = draftRecords[lrn.id] || '';
+      if (status === 'present') presentCount += 1;
+      else if (status === 'late') lateCount += 1;
+      else if (status === 'absent') absentCount += 1;
+      else unmarkedCount += 1;
+    });
+
+    const markedTotal = presentCount + lateCount + absentCount;
+    const attendanceRate =
+      markedTotal > 0 ? `${Math.round(((presentCount + lateCount) / markedTotal) * 100)}%` : 'â€”';
+
+    // Recent saved sessions for this class
+    const classHistory = state.attendance
+      .filter((s) => s.classId === selectedClassId)
+      .sort((a, b) => b.date.localeCompare(a.date));
+
+    container.innerHTML = `
+      <header class="page-header">
+        <div>
+          <h1 class="page-title">Attendance</h1>
+          <p class="page-subtitle">Choose a class and date, mark each learner, and click Save Attendance.</p>
+        </div>
+      </header>
+
+      <section class="attendance-controls" aria-label="Select class and date">
+        <div class="form-group">
+          <label class="form-label" for="att-class-select">Class</label>
+          <select id="att-class-select" class="form-control">
+            ${state.classes
+              .map(
+                (cls) =>
+                  `<option value="${escapeHtml(cls.id)}" ${cls.id === selectedClassId ? 'selected' : ''}>${escapeHtml(
+                    cls.name
+                  )} (${cls.learnerIds.length} learners)</option>`
+              )
+              .join('')}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="att-date-input">Session Date</label>
+          <input type="date" id="att-date-input" class="form-control" value="${escapeHtml(selectedDate)}" />
+        </div>
+
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <button type="button" id="btn-mark-all-present" class="btn btn-outline" ${
+            enrolledLearners.length === 0 ? 'disabled' : ''
+          }>
+            Mark All Present
+          </button>
+        </div>
+      </section>
+
+      <section class="attendance-summary-bar" aria-label="Attendance summary">
+        <div class="summary-chip">
+          <span class="summary-chip-label">Present</span>
+          <span class="summary-chip-val" style="color: var(--success);">${presentCount}</span>
+        </div>
+        <div class="summary-chip">
+          <span class="summary-chip-label">Late</span>
+          <span class="summary-chip-val" style="color: var(--warning);">${lateCount}</span>
+        </div>
+        <div class="summary-chip">
+          <span class="summary-chip-label">Absent</span>
+          <span class="summary-chip-val" style="color: var(--danger);">${absentCount}</span>
+        </div>
+        <div class="summary-chip">
+          <span class="summary-chip-label">Attendance Rate</span>
+          <span class="summary-chip-val" style="color: var(--teal);">${attendanceRate}</span>
+        </div>
+      </section>
+
+      ${
+        enrolledLearners.length === 0
+          ? dom.emptyStateHtml({
+              title: 'No learners enrolled in this class yet',
+              description: `Add learners to "${activeClass.name}" on the Classes page before taking attendance.`,
+              buttonLabel: 'Manage Class Roster',
+              buttonId: 'att-manage-roster'
+            })
+          : `
+            <div class="table-card" style="margin-bottom: 1.5rem;">
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Learner</th>
+                      <th>Status for ${escapeHtml(formatDisplayDate(selectedDate))}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${enrolledLearners
+                      .map((lrn) => {
+                        const status = draftRecords[lrn.id] || '';
+                        return `
+                          <tr>
+                            <td>
+                              <div class="person-cell">
+                                <div class="avatar ${getAvatarTone(lrn.id)}" aria-hidden="true">${escapeHtml(
+                          getInitials(lrn.name)
+                        )}</div>
+                                <div>
+                                  <div class="person-name">${escapeHtml(lrn.name)}</div>
+                                  <div class="person-meta">${escapeHtml(lrn.ageOrGrade)}</div>
+                                </div>
+                              </div>
+                            </td>
+                            <td data-label="Status">
+                              <div class="status-pill-group" role="group" aria-label="Attendance status for ${escapeHtml(lrn.name)}">
+                                <button
+                                  type="button"
+                                  class="status-btn ${status === 'present' ? 'selected-present' : ''}"
+                                  data-mark-learner="${escapeHtml(lrn.id)}"
+                                  data-mark-status="present"
+                                  aria-pressed="${status === 'present'}"
+                                >
+                                  Present
+                                </button>
+                                <button
+                                  type="button"
+                                  class="status-btn ${status === 'late' ? 'selected-late' : ''}"
+                                  data-mark-learner="${escapeHtml(lrn.id)}"
+                                  data-mark-status="late"
+                                  aria-pressed="${status === 'late'}"
+                                >
+                                  Late
+                                </button>
+                                <button
+                                  type="button"
+                                  class="status-btn ${status === 'absent' ? 'selected-absent' : ''}"
+                                  data-mark-learner="${escapeHtml(lrn.id)}"
+                                  data-mark-status="absent"
+                                  aria-pressed="${status === 'absent'}"
+                                >
+                                  Absent
+                                </button>
+                              </div>
+                            </td>
+                          </tr>
+                        `;
+                      })
+                      .join('')}
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="attendance-footer-bar">
+                <div class="person-meta">
+                  ${
+                    hasUnsavedChanges
+                      ? `<span class="badge badge-warning">Unsaved changes</span>`
+                      : savedSession
+                      ? `<span class="badge badge-success">Saved for ${escapeHtml(formatDisplayDate(selectedDate))}</span>`
+                      : `<span>Not yet saved for this date (${unmarkedCount} unmarked)</span>`
+                  }
+                </div>
+                <button type="button" id="btn-save-attendance" class="btn btn-primary">
+                  Save Attendance
+                </button>
+              </div>
+            </div>
+          `
+      }
+
+      <section class="card" aria-labelledby="recent-sessions-heading">
+        <div class="card-header">
+          <h2 id="recent-sessions-heading" class="card-title">Recent Attendance Records â€” ${escapeHtml(activeClass.name)}</h2>
+          <span class="badge badge-neutral">${classHistory.length} ${classHistory.length === 1 ? 'session' : 'sessions'}</span>
+        </div>
+        ${
+          classHistory.length === 0
+            ? `<p style="color: var(--text-muted); font-size: 0.94rem;">No attendance has been saved for this class yet. Mark learners above and click Save Attendance.</p>`
+            : `<ul class="schedule-list">
+                ${classHistory
+                  .slice(0, 6)
+                  .map((session) => {
+                    const vals = Object.values(session.records || {});
+                    const p = vals.filter((v) => v === 'present').length;
+                    const l = vals.filter((v) => v === 'late').length;
+                    const a = vals.filter((v) => v === 'absent').length;
+                    return `
+                      <li class="schedule-item">
+                        <div>
+                          <strong>${escapeHtml(formatDisplayDate(session.date))}</strong>
+                          <div class="badge-list" style="margin-top: 0.3rem;">
+                            <span class="badge badge-success">${p} present</span>
+                            <span class="badge badge-warning">${l} late</span>
+                            <span class="badge badge-danger">${a} absent</span>
+                          </div>
+                        </div>
+                        <button type="button" class="btn btn-outline btn-sm" data-load-date="${escapeHtml(session.date)}">
+                          View / Edit
+                        </button>
+                      </li>
+                    `;
+                  })
+                  .join('')}
+              </ul>`
+        }
+      </section>
+    `;
+
+    const rerender = () => renderAttendance(container, navigate);
+
+    container.querySelector('#att-class-select').addEventListener('change', (e) => {
+      selectedClassId = e.target.value;
+      loadSessionIntoDraft(selectedClassId, selectedDate);
+      rerender();
+    });
+
+    container.querySelector('#att-date-input').addEventListener('change', (e) => {
+      selectedDate = e.target.value || dataService.getTodayISO();
+      loadSessionIntoDraft(selectedClassId, selectedDate);
+      rerender();
+    });
+
+    const manageRosterBtn = container.querySelector('#att-manage-roster');
+    if (manageRosterBtn) {
+      manageRosterBtn.addEventListener('click', () => navigate('classes'));
+    }
+
+    const markAllBtn = container.querySelector('#btn-mark-all-present');
+    if (markAllBtn) {
+      markAllBtn.addEventListener('click', () => {
+        enrolledLearners.forEach((lrn) => {
+          draftRecords[lrn.id] = 'present';
+        });
+        hasUnsavedChanges = true;
+        rerender();
+      });
+    }
+
+    container.querySelectorAll('[data-mark-learner]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const lid = btn.getAttribute('data-mark-learner');
+        const status = btn.getAttribute('data-mark-status');
+        draftRecords[lid] = status;
+        hasUnsavedChanges = true;
+        rerender();
+      });
+    });
+
+    const saveBtn = container.querySelector('#btn-save-attendance');
+    if (saveBtn) {
+      saveBtn.addEventListener('click', () => {
+        const cleanRecords = {};
+        enrolledLearners.forEach((lrn) => {
+          if (draftRecords[lrn.id]) {
+            cleanRecords[lrn.id] = draftRecords[lrn.id];
+          }
+        });
+        if (Object.keys(cleanRecords).length === 0) {
+          dom.showToast('Please mark at least one learner before saving.', 'warning');
+          return;
+        }
+        dataService.saveAttendanceSession(selectedClassId, selectedDate, cleanRecords);
+        hasUnsavedChanges = false;
+        dom.showToast(`Attendance saved for ${activeClass.name} (${formatDisplayDate(selectedDate)}).`);
+        rerender();
+      });
+    }
+
+    container.querySelectorAll('[data-load-date]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedDate = btn.getAttribute('data-load-date');
+        loadSessionIntoDraft(selectedClassId, selectedDate);
+        rerender();
+      });
+    });
+  };
+})(window);
+
+
+// === js\views\volunteersView.js ===
+/**
+ * Volunteers View: add, view, edit, search, and manage volunteer instructors.
+ */
+(function (global) {
+  const CLC = (global.CLC = global.CLC || {});
+  CLC.views = CLC.views || {};
+
+  let searchQuery = '';
+  let statusFilter = 'all';
+
+  function openVolunteerFormModal(volunteer, onSaved) {
+    const { dataService, dom } = CLC;
+    const { escapeHtml } = dom;
+    const state = dataService.getState();
+    const isEdit = Boolean(volunteer);
+    const current = volunteer || {
+      name: '',
+      email: '',
+      phone: '',
+      subjects: [],
+      availability: '',
+      status: 'Active',
+      notes: ''
+    };
+
+    const assignedClassIds = isEdit
+      ? state.classes.filter((c) => c.instructorId === current.id).map((c) => c.id)
+      : [];
+
+    dom.openModal({
+      title: isEdit ? `Edit Volunteer: ${current.name}` : 'Add Volunteer Instructor',
+      contentHtml: `
+        <form id="volunteer-form" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="vol-name">Full Name <span class="required">*</span></label>
+              <input id="vol-name" type="text" class="form-control" required placeholder="e.g., Elena Morales" value="${escapeHtml(current.name)}" />
+              <span class="form-error hidden" id="err-vol-name"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="vol-status">Status</label>
+              <select id="vol-status" class="form-control">
+                <option value="Active" ${current.status === 'Active' ? 'selected' : ''}>Active</option>
+                <option value="On Break" ${current.status === 'On Break' ? 'selected' : ''}>On Break</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="vol-email">Email Address</label>
+              <input id="vol-email" type="email" class="form-control" placeholder="e.g., elena@example.org" value="${escapeHtml(current.email)}" />
+              <span class="form-error hidden" id="err-vol-email"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="vol-phone">Phone Number</label>
+              <input id="vol-phone" type="tel" class="form-control" placeholder="e.g., (555) 214-8891" value="${escapeHtml(current.phone)}" />
+            </div>
+
+            <div class="form-group full">
+              <label class="form-label" for="vol-subjects">Subjects They Can Teach <span class="required">*</span></label>
+              <input id="vol-subjects" type="text" class="form-control" required placeholder="Separate with commas, e.g., English & ESL, Reading & Literacy" value="${escapeHtml((current.subjects || []).join(', '))}" />
+              <span class="form-help">Enter one or more subjects separated by commas.</span>
+              <span class="form-error hidden" id="err-vol-subjects"></span>
+            </div>
+
+            <div class="form-group full">
+              <label class="form-label" for="vol-availability">Availability <span class="required">*</span></label>
+              <input id="vol-availability" type="text" class="form-control" required placeholder="e.g., Tue & Thu mornings (9:00 AM - 12:00 PM)" value="${escapeHtml(current.availability)}" />
+              <span class="form-error hidden" id="err-vol-availability"></span>
+            </div>
+
+            <div class="form-group full">
+              <span class="form-label">Assigned Classes</span>
+              <span class="form-help">Select the classes this volunteer leads.</span>
+              ${
+                state.classes.length === 0
+                  ? `<p class="form-help">No classes created yet.</p>`
+                  : `<div class="checkbox-grid">
+                      ${state.classes
+                        .map(
+                          (cls) => `
+                          <label class="checkbox-card">
+                            <input type="checkbox" name="assignedClassIds" value="${escapeHtml(cls.id)}" ${
+                            assignedClassIds.includes(cls.id) ? 'checked' : ''
+                          } />
+                            <span>
+                              <strong>${escapeHtml(cls.name)}</strong><br />
+                              <span style="color: var(--text-muted); font-size: 0.78rem;">${escapeHtml(cls.schedule)}</span>
+                            </span>
+                          </label>
+                        `
+                        )
+                        .join('')}
+                    </div>`
+              }
+            </div>
+
+            <div class="form-group full">
+              <label class="form-label" for="vol-notes">Notes</label>
+              <textarea id="vol-notes" rows="2" class="form-control" placeholder="Languages spoken, background, or preferences...">${escapeHtml(current.notes)}</textarea>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline" id="vol-cancel-btn">Cancel</button>
+            <button type="submit" class="btn btn-primary">${isEdit ? 'Save Changes' : 'Add Volunteer'}</button>
+          </div>
+        </form>
+      `,
+      onMount(bodyEl, close) {
+        bodyEl.querySelector('#vol-cancel-btn').addEventListener('click', close);
+        const form = bodyEl.querySelector('#volunteer-form');
+
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nameInput = form.querySelector('#vol-name');
+          const emailInput = form.querySelector('#vol-email');
+          const subjectsInput = form.querySelector('#vol-subjects');
+          const availInput = form.querySelector('#vol-availability');
+
+          ['#err-vol-name', '#err-vol-email', '#err-vol-subjects', '#err-vol-availability'].forEach((sel) =>
+            form.querySelector(sel).classList.add('hidden')
+          );
+          [nameInput, emailInput, subjectsInput, availInput].forEach((el) => el.classList.remove('is-invalid'));
+
+          let valid = true;
+          if (!nameInput.value.trim()) {
+            form.querySelector('#err-vol-name').textContent = 'Please enter the volunteerâ€™s name.';
+            form.querySelector('#err-vol-name').classList.remove('hidden');
+            nameInput.classList.add('is-invalid');
+            valid = false;
+          }
+          const emailVal = emailInput.value.trim();
+          if (emailVal && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+            form.querySelector('#err-vol-email').textContent = 'Please enter a valid email address or leave blank.';
+            form.querySelector('#err-vol-email').classList.remove('hidden');
+            emailInput.classList.add('is-invalid');
+            valid = false;
+          }
+          const subjectsList = subjectsInput.value
+            .split(',')
+            .map((s) => s.trim())
+            .filter(Boolean);
+          if (subjectsList.length === 0) {
+            form.querySelector('#err-vol-subjects').textContent = 'Please list at least one subject.';
+            form.querySelector('#err-vol-subjects').classList.remove('hidden');
+            subjectsInput.classList.add('is-invalid');
+            valid = false;
+          }
+          if (!availInput.value.trim()) {
+            form.querySelector('#err-vol-availability').textContent = 'Please enter when this volunteer is available.';
+            form.querySelector('#err-vol-availability').classList.remove('hidden');
+            availInput.classList.add('is-invalid');
+            valid = false;
+          }
+          if (!valid) return;
+
+          const selectedClassIds = Array.from(form.querySelectorAll('input[name="assignedClassIds"]:checked')).map(
+            (cb) => cb.value
+          );
+
+          dataService.saveVolunteer({
+            id: isEdit ? current.id : undefined,
+            name: nameInput.value.trim(),
+            status: form.querySelector('#vol-status').value,
+            email: emailVal,
+            phone: form.querySelector('#vol-phone').value.trim(),
+            subjects: subjectsList,
+            availability: availInput.value.trim(),
+            assignedClassIds: selectedClassIds,
+            notes: form.querySelector('#vol-notes').value.trim()
+          });
+
+          close();
+          dom.showToast(
+            isEdit ? `Updated volunteer profile for ${nameInput.value.trim()}.` : `Added volunteer ${nameInput.value.trim()}!`
+          );
+          onSaved();
+        });
+      }
+    });
+  }
+
+  CLC.views.renderVolunteers = function renderVolunteers(container, navigate, params = {}) {
+    const { dataService, dom } = CLC;
+    const { escapeHtml, getInitials, getAvatarTone } = dom;
+    const state = dataService.getState();
+
+    const query = searchQuery.trim().toLowerCase();
+    const filtered = state.volunteers.filter((vol) => {
+      const matchesStatus = statusFilter === 'all' || vol.status === statusFilter;
+      if (!matchesStatus) return false;
+      if (!query) return true;
+      return (
+        vol.name.toLowerCase().includes(query) ||
+        (vol.email || '').toLowerCase().includes(query) ||
+        (vol.phone || '').toLowerCase().includes(query) ||
+        (vol.availability || '').toLowerCase().includes(query) ||
+        (vol.subjects || []).some((s) => s.toLowerCase().includes(query))
+      );
+    });
+
+    container.innerHTML = `
+      <header class="page-header">
+        <div>
+          <h1 class="page-title">Volunteers</h1>
+          <p class="page-subtitle">Coordinate volunteer instructors, teaching subjects, availability, and assigned classes.</p>
+        </div>
+        <button type="button" id="btn-add-volunteer" class="btn btn-primary">+ Add Volunteer</button>
+      </header>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <label for="volunteer-search-input" class="skip-link">Search volunteers</label>
+          <input
+            type="search"
+            id="volunteer-search-input"
+            class="search-input"
+            placeholder="Search by name, subject, or availability..."
+            value="${escapeHtml(searchQuery)}"
+          />
+        </div>
+
+        <label for="volunteer-status-filter" class="skip-link">Filter by status</label>
+        <select id="volunteer-status-filter" class="filter-select">
+          <option value="all" ${statusFilter === 'all' ? 'selected' : ''}>All Statuses</option>
+          <option value="Active" ${statusFilter === 'Active' ? 'selected' : ''}>Active</option>
+          <option value="On Break" ${statusFilter === 'On Break' ? 'selected' : ''}>On Break</option>
+        </select>
+      </div>
+
+      ${
+        state.volunteers.length === 0
+          ? dom.emptyStateHtml({
+              title: 'No volunteer instructors yet',
+              description: 'Add community volunteers to keep track of who teaches which subjects and when they are available.',
+              buttonLabel: '+ Add First Volunteer',
+              buttonId: 'empty-add-volunteer'
+            })
+          : filtered.length === 0
+          ? dom.emptyStateHtml({
+              title: 'No matching volunteers found',
+              description: 'Try a different search term or switch the status filter back to "All Statuses".',
+              buttonLabel: 'Reset Filters',
+              buttonId: 'empty-clear-vol-filters'
+            })
+          : `
+            <div class="cards-grid">
+              ${filtered
+                .map((vol) => {
+                  const assignedClasses = state.classes.filter((c) => c.instructorId === vol.id);
+                  const statusBadge = vol.status === 'Active' ? 'badge-success' : 'badge-warning';
+                  return `
+                    <article class="card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;">
+                      <div>
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; margin-bottom: 0.85rem;">
+                          <div class="person-cell">
+                            <div class="avatar ${getAvatarTone(vol.id)}" aria-hidden="true">${escapeHtml(getInitials(vol.name))}</div>
+                            <div>
+                              <h2 style="font-size: 1.08rem;">${escapeHtml(vol.name)}</h2>
+                              <div class="person-meta">${escapeHtml(vol.phone || 'No phone')}</div>
+                              ${vol.email ? `<div class="person-meta">${escapeHtml(vol.email)}</div>` : ''}
+                            </div>
+                          </div>
+                          <span class="badge ${statusBadge}">${escapeHtml(vol.status)}</span>
+                        </div>
+
+                        <div style="margin-bottom: 0.75rem;">
+                          <div class="detail-item-label">Subjects</div>
+                          <div class="badge-list" style="margin-top: 0.25rem;">
+                            ${(vol.subjects || [])
+                              .map((sub) => `<span class="badge badge-warm">${escapeHtml(sub)}</span>`)
+                              .join('')}
+                          </div>
+                        </div>
+
+                        <div style="margin-bottom: 0.75rem;">
+                          <div class="detail-item-label">Availability</div>
+                          <div style="font-size: 0.9rem; color: var(--text-secondary);">${escapeHtml(vol.availability)}</div>
+                        </div>
+
+                        <div>
+                          <div class="detail-item-label">Assigned Classes</div>
+                          ${
+                            assignedClasses.length === 0
+                              ? `<div class="person-meta">No class assigned yet</div>`
+                              : `<div class="badge-list" style="margin-top: 0.25rem;">
+                                  ${assignedClasses
+                                    .map((c) => `<span class="badge badge-teal">${escapeHtml(c.name)}</span>`)
+                                    .join('')}
+                                </div>`
+                          }
+                        </div>
+                      </div>
+
+                      <div style="display: flex; flex-wrap: wrap; gap: 0.45rem; padding-top: 0.75rem; border-top: 1px solid var(--border-color);">
+                        <button type="button" class="btn btn-outline btn-sm" data-vol-edit="${escapeHtml(vol.id)}">Edit</button>
+                        <button type="button" class="btn btn-danger-soft btn-sm" data-vol-delete="${escapeHtml(vol.id)}">Remove</button>
+                      </div>
+                    </article>
+                  `;
+                })
+                .join('')}
+            </div>
+          `
+      }
+    `;
+
+    const rerender = () => renderVolunteers(container, navigate);
+
+    container.querySelector('#btn-add-volunteer').addEventListener('click', () => {
+      openVolunteerFormModal(null, rerender);
+    });
+
+    const emptyAdd = container.querySelector('#empty-add-volunteer');
+    if (emptyAdd) {
+      emptyAdd.addEventListener('click', () => openVolunteerFormModal(null, rerender));
+    }
+
+    const clearFilters = container.querySelector('#empty-clear-vol-filters');
+    if (clearFilters) {
+      clearFilters.addEventListener('click', () => {
+        searchQuery = '';
+        statusFilter = 'all';
+        rerender();
+      });
+    }
+
+    const searchInput = container.querySelector('#volunteer-search-input');
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      const pos = e.target.selectionStart;
+      rerender();
+      const refreshed = container.querySelector('#volunteer-search-input');
+      if (refreshed) {
+        refreshed.focus();
+        refreshed.setSelectionRange(pos, pos);
+      }
+    });
+
+    container.querySelector('#volunteer-status-filter').addEventListener('change', (e) => {
+      statusFilter = e.target.value;
+      rerender();
+    });
+
+    container.querySelectorAll('[data-vol-edit]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const vol = dataService.getVolunteers().find((v) => v.id === btn.getAttribute('data-vol-edit'));
+        if (vol) openVolunteerFormModal(vol, rerender);
+      });
+    });
+
+    container.querySelectorAll('[data-vol-delete]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const vol = dataService.getVolunteers().find((v) => v.id === btn.getAttribute('data-vol-delete'));
+        if (!vol) return;
+        dom.confirmDialog({
+          title: 'Remove Volunteer?',
+          message: `Are you sure you want to remove ${vol.name}? Any classes they lead will become unassigned.`,
+          confirmLabel: 'Remove Volunteer',
+          onConfirm: () => {
+            dataService.deleteVolunteer(vol.id);
+            dom.showToast(`Removed volunteer ${vol.name}.`, 'warning');
+            rerender();
+          }
+        });
+      });
+    });
+
+    if (params.openNew) {
+      openVolunteerFormModal(null, rerender);
+    }
+  };
+})(window);
+
+
+// === js\app.js ===
+/**
+ * Application Shell & Navigation Controller.
+ * Connects sidebar/mobile navigation, modal keyboard handling, backup export, and sample reset.
+ */
+(function (global) {
+  const CLC = (global.CLC = global.CLC || {});
+
+  let currentRoute = 'dashboard';
+
+  const routeMap = {
+    dashboard: () => CLC.views.renderDashboard,
+    learners: () => CLC.views.renderLearners,
+    classes: () => CLC.views.renderClasses,
+    attendance: () => CLC.views.renderAttendance,
+    volunteers: () => CLC.views.renderVolunteers
+  };
+
+  function updateNavHighlight(route) {
+    document.querySelectorAll('[data-route]').forEach((btn) => {
+      const isMatch = btn.getAttribute('data-route') === route;
+      btn.classList.toggle('active', isMatch);
+      if (isMatch) {
+        btn.setAttribute('aria-current', 'page');
+      } else {
+        btn.removeAttribute('aria-current');
+      }
+    });
+  }
+
+  function navigate(route, params = {}) {
+    const targetRoute = routeMap[route] ? route : 'dashboard';
+    currentRoute = targetRoute;
+    updateNavHighlight(targetRoute);
+
+    const container = document.getElementById('view-container');
+    if (!container) return;
+
+    const renderer = routeMap[targetRoute]();
+    renderer(container, navigate, params);
+
+    if (global.location.hash !== `#${targetRoute}`) {
+      global.history.replaceState(null, '', `#${targetRoute}`);
+    }
+    global.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function handleResetDemoData() {
+    CLC.dom.confirmDialog({
+      title: 'Reset to Sample Data?',
+      message:
+        'This will restore the original Oakwood Community Learning Center sample learners, classes, attendance, and volunteers. Any changes saved in this browser will be replaced.',
+      confirmLabel: 'Reset Sample Data',
+      onConfirm: () => {
+        CLC.dataService.resetToSampleData();
+        CLC.dom.showToast('Sample data restored.');
+        navigate(currentRoute);
+      }
+    });
+  }
+
+  function handleExportBackup() {
+    const json = CLC.dataService.exportBackupJson();
+    const blob = new Blob([json], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `oakwood-clc-backup-${CLC.dataService.getTodayISO()}.json`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    CLC.dom.showToast('Backup file downloaded.');
+  }
+
+  function init() {
+    // Bind navigation buttons (desktop sidebar + mobile bottom nav)
+    document.querySelectorAll('[data-route]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        navigate(btn.getAttribute('data-route'));
+      });
+    });
+
+    // Modal close handlers
+    const backdrop = document.getElementById('modal-backdrop');
+    const closeBtn = document.getElementById('modal-close-btn');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', CLC.dom.closeModal);
+    }
+    if (backdrop) {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) {
+          CLC.dom.closeModal();
+        }
+      });
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && backdrop && !backdrop.classList.contains('hidden')) {
+        CLC.dom.closeModal();
+      }
+    });
+
+    // Utility actions
+    const resetBtn = document.getElementById('btn-reset-data');
+    const mobileResetBtn = document.getElementById('btn-mobile-reset');
+    const exportBtn = document.getElementById('btn-export-data');
+
+    if (resetBtn) resetBtn.addEventListener('click', handleResetDemoData);
+    if (mobileResetBtn) mobileResetBtn.addEventListener('click', handleResetDemoData);
+    if (exportBtn) exportBtn.addEventListener('click', handleExportBackup);
+
+    // Initial route from URL hash or default to dashboard
+    const initialHash = (global.location.hash || '').replace('#', '');
+    navigate(routeMap[initialHash] ? initialHash : 'dashboard');
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})(window);
+
+</script>
+</body>
+</html>
+
